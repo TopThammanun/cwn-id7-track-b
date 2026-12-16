@@ -13,7 +13,7 @@ github.com/TopThammanun/cwn-id7-track-a
 github.com/TopThammanun/cwn-id7-track-b
 ```
 
-## SupportTriage · จัดหมวดคำขอความช่วยเหลือและสตรีมคำตอบร่าง (แทร็ก B · Qwen3-4B-Instruct-2507 + QLoRA)
+## SupportTriage · จัดหมวดคำขอความช่วยเหลือและสตรีมคำตอบร่าง (แทร็ก B · Qwen3-4B-Instruct-2507 + LoRA)
 
 ป้ายเครื่อง: `hw-7b-rt7t0a` · seed จาก nonce: `2785623519`
 
