@@ -1,8 +1,8 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import ReplyDraft from "@/components/ReplyDraft";
 import { requirePage } from "@/lib/auth";
 import { q } from "@/lib/db";
-import { getItem } from "@/lib/items";
+import { getItem, itemExists } from "@/lib/items";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,10 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
   const user = await requirePage(["staff", "reviewer"]);
   const { id } = await params;
   const item = await getItem(user, id);
-  if (!item) notFound();
+  if (!item) {
+    if (await itemExists(id)) redirect("/login?denied=1"); // G12: another unit's item
+    notFound();
+  }
   const history = await q<{ from: string; to: string; reason: string; username: string; at: string }>(
     `SELECT from_status AS "from", to_status AS "to", reason, username,
             to_char(created_at AT TIME ZONE 'Asia/Bangkok', 'YYYY-MM-DD HH24:MI:SS') AS at

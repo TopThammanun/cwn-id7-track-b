@@ -1,0 +1,3 @@
+# /etc/nginx/hw_api_key.conf on the rented box (mode 600, NEVER committed).
+# Created by `bash serve/cluster.sh key` from ~/.hw_api_key; included inside server { } of every nginx*.conf.
+set $hw_api_key "<AI_API_KEY>";

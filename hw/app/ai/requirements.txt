@@ -1,0 +1,10 @@
+# GPU box (Vast.ai, image pytorch/pytorch:<ver>-cuda12.x-cudnn9-runtime), one venv for training + serving:
+#   pip install -q uv && uv venv /root/venv --python 3.12 && . /root/venv/bin/activate
+#   uv pip install -r /root/hw/app/ai/requirements.txt
+vllm>=0.10.1          # serving (Qwen3-2507 + LoRA); brings torch, transformers (v5), aiohttp, huggingface_hub
+peft>=0.17            # LoRA adapter for train/train_qlora.py
+datasets>=3.0         # bitext/Bitext-customer-support-llm-chatbot-training-dataset
+matplotlib>=3.8       # curves.png
+# bitsandbytes>=0.45  # only for --method qlora (not the default)
+
+# offline checks on our own machine (no GPU, no torch): pip install --user pytest aiohttp

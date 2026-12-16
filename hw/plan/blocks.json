@@ -1,0 +1,140 @@
+{
+  "goal": "สร้างระบบ SupportTriage (แทร็ก B ข้อ 5 · ป้ายเครื่อง hw-7b-rt7t0a) ครบ: เว็บ Next.js + PostgreSQL Outbox + Dispatcher ที่สตรีมคำตอบร่างผ่าน SSE + โหมดจำลอง NGINX least_conn/mock-ai พอร์ต 3430 ตามข้อกำหนดของเว็บเพื่อการตรวจ, ชุดเทรน Qwen3-4B-Instruct-2507 + LoRA/QLoRA (ไม่เกิน 60 นาที), Serving vLLM 2 replica (8001 / 8002) + NGINX c1/c2/c3, สคริปต์วัดผลพร้อม logprobs/loadgen แบบสตรีม/failover และ Live Training Dashboard",
+  "name": "supporttriage",
+  "blocks": [
+    {
+      "id": "B01",
+      "title": "โครงโปรเจกต์ docker compose · .env.example · Next.js",
+      "size": "M",
+      "depends_on": [],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "docker-compose.yml",
+      "done": "docker-compose.yml มี 5 service ชื่อ web db nginx mock-ai-0 mock-ai-1 · web พอร์ต 3430 · .env.example เป็นโหมดจำลอง (AI_MODE=mock ENABLE_TEST_API=1 TEST_KEY=hw-test-key BUG_MODE=0 MOCK_DELAY_MS=200 STUDENT_TAG=hw-7b-rt7t0a)",
+      "detail": "อ้างอิง hw/docs/DESIGN.md และสัญญากลางของทีม (CONTRACT.md) · mock-ai ใช้ network ของ nginx เพื่อให้ upstream เป็น 127.0.0.1:8001/8002 เหมือนเครื่องที่เช่า"
+    },
+    {
+      "id": "B02",
+      "title": "mock-ai แบบ OpenAI SSE และ NGINX โหมดจำลอง",
+      "size": "S",
+      "depends_on": ["B01"],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "nginx/templates/default.conf.template",
+      "done": "NGINX least_conn + zone + proxy_buffering off + max_fails=1 fail_timeout=30s + log_format hw (ป้าย hw-7b-rt7t0a) · mock-ai สตรีม [[CAT:conf:len]] เป็น chunk ละ 10 ตัวอักษรทุก 100 ms พร้อม logprobs · poison/fail2 ตาม X-Attempt"
+    },
+    {
+      "id": "B03",
+      "title": "Schema PostgreSQL · migrate · seed 4 บัญชี",
+      "size": "S",
+      "depends_on": ["B01"],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/db/schema.sql",
+      "done": "schema.sql idempotent ครบ users sessions batches items(Outbox) overrides dispatcher_state upstream_stats · start.mjs seed staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass"
+    },
+    {
+      "id": "B04",
+      "title": "กติกา R1–R4 · G1–G12 · BUG_MODE (Claude เขียน Codex ตรวจ)",
+      "size": "M",
+      "depends_on": ["B01"],
+      "skill": "review",
+      "worker": "yolo",
+      "max_rounds": 2,
+      "difficulty": 3,
+      "output": "web/lib/rules.ts",
+      "done": "R1–R4 + G7 ตรงตารางค่าขอบทุกจุดเมื่อ BUG_MODE=0 · L ไม่นับส่วนนำ [[...]] · G2 500 ตัวอักษรและบรรทัดว่าง · BUG_MODE=1 ผิดเฉพาะ 3 จุดใน BUGS-SECRET.md · ผู้ตรวจตอบ APPROVED"
+    },
+    {
+      "id": "B05",
+      "title": "Dispatcher Outbox (G4 4:1 · G5 3 ครั้ง · G6 429) + อ่านสตรีม vLLM + conf_pct จาก logprobs",
+      "size": "L",
+      "depends_on": ["B03", "B04"],
+      "skill": "yolo",
+      "difficulty": 4,
+      "output": "web/lib/dispatcher.ts",
+      "done": "picker FOR UPDATE SKIP LOCKED + urgent_streak · ลองซ้ำ inline ไม่เกิน 3 ครั้ง · อ่าน SSE จนถึง [DONE] · conf_pct = floor(exp(ผลรวม logprob ของ token หมวด) × 100) · ส่งคำตอบร่างเข้า event bus"
+    },
+    {
+      "id": "B06",
+      "title": "หน้าเว็บ API และหน้ารายละเอียดที่สตรีมคำตอบร่าง (SSE)",
+      "size": "L",
+      "depends_on": ["B03", "B04"],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "web/components/ReplyDraft.tsx",
+      "done": "หน้า /login /submit /results /items/<id> /report /telemetry ครบ data-testid · reply-draft ยาวขึ้นระหว่างสตรีมและมี data-ttft-ms · สิทธิ์ G12 · CSV G11"
+    },
+    {
+      "id": "B07",
+      "title": "Unit test ของ rules.ts",
+      "size": "S",
+      "depends_on": ["B04"],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "web/tests/rules.test.ts",
+      "done": "node --test ผ่านทุกข้อ · ครอบค่าขอบ R1–R4 G7 G2 G3 G6 G8 G9 G10 และยืนยันว่า BUG_MODE=1 พลิกเฉพาะ 3 จุด"
+    },
+    {
+      "id": "B08",
+      "title": "ตัดสิน LoRA หรือ QLoRA · rank · epochs ภายใต้เพดาน 60 นาที",
+      "size": "S",
+      "depends_on": [],
+      "skill": "debate",
+      "difficulty": 3,
+      "output": "ai/train/DECISION.md",
+      "done": "เลือกวิธีเทรน rank epochs ค่าเดียวพร้อมเหตุผล ≥ 2 ข้อที่อ้างขนาดโมเดล 4B ชุดเทรน 8,000 แถว GPU 24 GB และเพดานเวลา"
+    },
+    {
+      "id": "B09",
+      "title": "เตรียมข้อมูลตาม SEED · สคริปต์เทรน LoRA · prompt กลาง",
+      "size": "L",
+      "depends_on": ["B08"],
+      "skill": "yolo",
+      "difficulty": 4,
+      "output": "ai/train/train_qlora.py",
+      "done": "prepare_data.py ได้ 8,000/800 แถวไม่มีแถว i mod 10 = 9 · train-log.csv ทุก step · val-log.csv ทุก epoch (macro_f1) · หยุดเองก่อน 55 นาที · adapter.tar.gz + model-card.json"
+    },
+    {
+      "id": "B10",
+      "title": "Serving vLLM 2 replica + LoRA + cluster.sh + NGINX c1/c2/c3",
+      "size": "M",
+      "depends_on": ["B02"],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "serve/cluster.sh",
+      "done": "cluster.sh เปิด c1 (--max-num-seqs 1) c2 c3 · server เดียวตอบทั้ง Baseline และ triage · stop-gpu1 ฆ่า replica 8002 · nginx*.conf ผ่าน nginx -t ไม่มี key จริง"
+    },
+    {
+      "id": "B11",
+      "title": "วัดผลชุดลับพร้อม logprobs · validation · loadgen สตรีม · failover · summary.json",
+      "size": "L",
+      "depends_on": ["B10"],
+      "skill": "yolo",
+      "difficulty": 4,
+      "output": "ai/loadgen/loadgen.py",
+      "done": "eval_hidden.py ส่งตาม ORDER 4 คำขอพร้อมกันผ่าน NGINX เก็บ logprobs · loadgen.py วัด ttft และ speed_tps ตามนิยาม · summary.py ตรงนิยาม hw_checker · failover.py นับ stream_broken · ซ้อมกับ vLLM ปลอมผ่าน"
+    },
+    {
+      "id": "B12",
+      "title": "Live Training Dashboard + จับ timelapse + วิดีโอย้อนตรวจ",
+      "size": "M",
+      "depends_on": [],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "dashboard/server.mjs",
+      "done": "หน้า 1280×720 4 ช่อง + มุมจอ UTC nonce sha phase · capture.mjs ทุก 20 วินาที JPEG q70 ≤ 150 KB · blur อีเมล ยอดเงิน key ผ่านการทดสอบ"
+    },
+    {
+      "id": "B13",
+      "title": "รวมระบบและทดสอบ (compose up · smoke · Playwright)",
+      "size": "M",
+      "depends_on": ["B02", "B05", "B06", "B07", "B09", "B11", "B12"],
+      "skill": "yolo",
+      "difficulty": 3,
+      "exclusive": true,
+      "output": "SMOKE.md",
+      "done": "cp .env.example .env && docker compose up -d --build ได้ /api/health = ok · ชุด 30 ข้อความได้สถานะครบใน 60 วินาที · Playwright ทุก TC ผ่านในโหมดจำลอง รวม TC-SSE-1"
+    }
+  ]
+}

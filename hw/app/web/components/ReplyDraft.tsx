@@ -14,6 +14,7 @@ export default function ReplyDraft({
   const [reply, setReply] = useState(initialReply);
   const [ttft, setTtft] = useState<number | null>(initialTtft);
   const [chunks, setChunks] = useState(0);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (FINAL.includes(initialStatus)) return;
@@ -55,7 +56,17 @@ export default function ReplyDraft({
       </p>
       <h3 style={{ margin: "14px 0 6px" }}>คำตอบร่าง</h3>
       <pre data-testid="reply-draft" data-ttft-ms={ttft ?? ""} className="draft">{reply}</pre>
-      <p className="hint">เวลาถึง chunk แรก (TTFT): {ttft ?? "-"} ms</p>
+      <div className="row">
+        <button className="small" data-testid="reply-copy" disabled={!FINAL.includes(status) || !reply}
+          onClick={async () => {
+            await navigator.clipboard.writeText(reply);
+            setCopied(true);
+          }}>
+          คัดลอกคำตอบร่าง
+        </button>
+        {copied && <span className="hint" data-testid="reply-copied">คัดลอกแล้ว</span>}
+        <span className="hint">เวลาถึง chunk แรก (TTFT): {ttft ?? "-"} ms</span>
+      </div>
     </div>
   );
 }

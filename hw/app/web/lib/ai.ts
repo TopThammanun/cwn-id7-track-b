@@ -47,15 +47,14 @@ export function partialReply(text: string): string {
  * tokens of the main answer field) · conf_pct = floor(conf × 100)). null when the JSON is unusable.
  */
 export function parseAnswer(text: string, tokens: TokenLogprob[]): { answer: ParsedAnswer; spanTokens: TokenLogprob[] } | null {
-  const start = text.indexOf("{");
-  const end = text.lastIndexOf("}");
-  if (start < 0 || end <= start) return null;
+  // the whole answer must be ONE JSON object (same rule as hw/app/ai/common/parse.py)
   let obj: { category?: unknown; intent?: unknown; reply?: unknown };
   try {
-    obj = JSON.parse(text.slice(start, end + 1));
+    obj = JSON.parse(text.trim());
   } catch {
     return null;
   }
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
   if (typeof obj.category !== "string" || typeof obj.intent !== "string" || typeof obj.reply !== "string") return null;
 
   const m = text.match(/"category"\s*:\s*"/);
@@ -73,9 +72,10 @@ export function parseAnswer(text: string, tokens: TokenLogprob[]): { answer: Par
     }
     if (vEnd === vStart) spanTokens = [];
   }
+  if (spanTokens.length === 0) return null; // no logprobs for the category value -> failed attempt
   const sum = spanTokens.reduce((s, t) => s + t.logprob, 0);
-  const conf = spanTokens.length ? Math.exp(sum) : 0;
-  const confPct = Math.max(0, Math.min(100, Math.floor(conf * 100 + 1e-9)));
+  const conf = Math.exp(sum);
+  const confPct = Math.max(0, Math.min(100, Math.floor(conf * 100))); // README: conf_pct = floor(conf × 100)
   return {
     answer: {
       category: obj.category.trim().toUpperCase(),

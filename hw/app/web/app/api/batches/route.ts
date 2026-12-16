@@ -20,15 +20,16 @@ export async function POST(req: Request) {
     if (ct.includes("application/json")) body = await req.json();
     else {
       const f = await req.formData();
-      body = { text: f.get("text"), urgent: f.get("urgent") };
+      body = { text: f.get("text") ?? "", urgent: f.get("urgent") };
     }
   } catch {
     return reject(400, "ข้อมูลไม่ถูกต้อง");
   }
+  if (!body || typeof body !== "object" || typeof body.text !== "string") return reject(400, "text ต้องเป็นข้อความ (1 บรรทัด = 1 ข้อความ)");
   const urgent = body.urgent === true || ["true", "on", "1", "yes"].includes(String(body.urgent ?? "").toLowerCase());
 
   // G1 · 1–30 lines, G2 · 1–500 code points per line, no blank line — any problem rejects the whole batch
-  const split = splitLines(String(body.text ?? ""));
+  const split = splitLines(body.text);
   if ("error" in split) return reject(400, split.error);
   const lines = split.lines;
   const n = lines.length;

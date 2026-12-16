@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { requireApi } from "@/lib/auth";
 import { bus } from "@/lib/bus";
 import { draftOf } from "@/lib/dispatcher";
-import { getItem } from "@/lib/items";
+import { getItem, itemExists } from "@/lib/items";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -18,7 +18,10 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   if (user instanceof NextResponse) return user;
   const { id } = await ctx.params;
   const item = await getItem(user, id);
-  if (!item) return NextResponse.json({ error: "ไม่พบรายการ" }, { status: 404 });
+  if (!item) {
+    const forbidden = await itemExists(id);
+    return NextResponse.json({ error: forbidden ? "ไม่มีสิทธิ์ดูรายการนี้" : "ไม่พบรายการ" }, { status: forbidden ? 403 : 404 });
+  }
 
   const enc = new TextEncoder();
   let cleanup = () => {};

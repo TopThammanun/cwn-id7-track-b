@@ -39,6 +39,11 @@ export interface ItemDetail extends ItemRow {
   reply: string | null;
 }
 
+export async function itemExists(id: string): Promise<boolean> {
+  if (!/^\d+$/.test(id)) return false;
+  return (await q("SELECT 1 FROM items WHERE id = $1", [id])).length > 0;
+}
+
 export async function getItem(user: SessionUser, id: string): Promise<ItemDetail | null> {
   if (!/^\d+$/.test(id)) return null;
   const rows = await q<ItemDetail>(`SELECT ${COLUMNS}, reply FROM items WHERE id = $1`, [id]);

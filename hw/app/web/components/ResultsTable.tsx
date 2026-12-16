@@ -11,6 +11,7 @@ const STATUS_TH: Record<string, string> = {
 export default function ResultsTable({ initial, canOverride }: { initial: ItemRow[]; canOverride: boolean }) {
   const [rows, setRows] = useState(initial);
   const [editing, setEditing] = useState<ItemRow | null>(null);
+  const [filter, setFilter] = useState("ALL");
   const busy = useRef(false);
 
   const refresh = useCallback(async () => {
@@ -32,10 +33,23 @@ export default function ResultsTable({ initial, canOverride }: { initial: ItemRo
   }, [refresh]);
 
   const pending = rows.filter((r) => r.status === "QUEUED" || r.status === "PROCESSING").length;
+  const shown = filter === "ALL" ? rows
+    : filter === "PENDING" ? rows.filter((r) => r.status === "QUEUED" || r.status === "PROCESSING")
+    : rows.filter((r) => r.status === filter);
 
   return (
     <div className="card" style={{ padding: 0, overflow: "auto" }}>
       <div className="row" style={{ padding: "10px 14px" }}>
+        <label htmlFor="result-filter" style={{ fontWeight: 400 }}>แสดง</label>
+        <select id="result-filter" data-testid="result-filter" value={filter} onChange={(e) => setFilter(e.target.value)}>
+          <option value="ALL">ทั้งหมด</option>
+          <option value="ALERT">ALERT จัดการทันที</option>
+          <option value="WARN">WARN ต้องดู</option>
+          <option value="OK">OK ปกติ</option>
+          <option value="INVALID">INVALID ใช้ไม่ได้</option>
+          <option value="ERROR">ERROR ไม่สำเร็จ</option>
+          <option value="PENDING">รอ/กำลังประมวลผล</option>
+        </select>
         <span className="hint">ทั้งหมด {rows.length} ข้อความ · รอ/กำลังประมวลผล {pending} · อัปเดตทุก 1 วินาที · กดข้อความเพื่อดูคำตอบร่างแบบสด</span>
       </div>
       <table>
@@ -47,7 +61,7 @@ export default function ResultsTable({ initial, canOverride }: { initial: ItemRo
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
+          {shown.map((r) => (
             <tr
               key={r.id}
               data-testid="result-row"
@@ -65,7 +79,7 @@ export default function ResultsTable({ initial, canOverride }: { initial: ItemRo
               <td className="mono">{r.id}</td>
               <td className="mono">{r.item}</td>
               <td style={{ maxWidth: 340 }}>
-                <a href={`/items/${r.id}`} data-testid="result-open">{r.text.length > 70 ? r.text.slice(0, 70) + "…" : r.text}</a>
+                <a href={`/items/${r.id}`} data-testid="result-open" title={r.text}>{r.text.length > 70 ? r.text.slice(0, 70) + "…" : r.text}</a>
               </td>
               <td>{r.unit}</td>
               <td>{r.urgent ? <span className="urgent">ด่วน</span> : ""}</td>

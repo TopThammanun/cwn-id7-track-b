@@ -57,7 +57,7 @@ services:
   web:
     build: ./web
     ports:
-      - "127.0.0.1:3430:3430"
+      - "127.0.0.1:${WEB_PORT:-3430}:3430"
     environment:
       DATABASE_URL: postgresql://supporttriage:${POSTGRES_PASSWORD:-hw-local-db}@db:5432/supporttriage
       AI_MODE: ${AI_MODE:-mock}
@@ -70,7 +70,7 @@ services:
       BUG_MODE: ${BUG_MODE:-0}
       STUDENT_TAG: ${STUDENT_TAG:-hw-7b-rt7t0a}
       VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
-      DISPATCH_CONCURRENCY: ${DISPATCH_CONCURRENCY:-8}
+      DISPATCH_CONCURRENCY: ${DISPATCH_CONCURRENCY:-32}
       GIT_DIR_MOUNT: /repo-git
       TZ: Asia/Bangkok
     volumes:
