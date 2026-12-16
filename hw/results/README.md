@@ -7,6 +7,6 @@
 | `train/` (`DATA-CARD.md` · `split.json` · `prompt.md` · `train-config.json` · `train-log.csv` · `val-log.csv` · `curves.png` · `model-card.json` · `val_predictions.jsonl` · `val-summary.json` · `COMPARE.md`) | มีแล้ว · เขียนบนเครื่องที่เช่า (Vast.ai `66255660`) ขณะรัน แล้วคัดลอกกลับโดยไม่แก้ไฟล์ · sha256 ตรงกับ heartbeat ล่าสุด · `adapter.tar.gz` อยู่ใน Release `hw-final` |
 | `quality/baseline_predictions.jsonl` · `quality/predictions.jsonl` | มีแล้ว · 200 บรรทัดต่อไฟล์ · ระยะ C2 |
 | `serving/` (`loadgen_raw.jsonl` · `nginx_access.log` · `nginx_error.log` · `nginx*.conf` · `summary.json` · `failover_timeline.json` · `SERVING.md`) · `deploy/E2E.md` | มีแล้ว · ระยะ C1 · C3–C5 · ไฟล์ทุกไฟล์เล็กกว่า 50 MB จึงไม่บีบอัด |
-| `cost.md` | ยังไม่มี · รอ `vast_billing.csv` (บิลออกหลังลบเครื่อง 1–24 ชั่วโมง) |
+| `cost.md` | มีแล้ว · จาก `evidence/live/vast_billing.csv` (ส่งออก 2 ชั่วโมงหลังลบเครื่อง) · ยอดรวมของเครื่องที่ใช้ทำงาน $1.807 |
 
 ขั้นตอนวันเช่าเครื่องอยู่ใน [`hw/app/ai/README.md`](../app/ai/README.md) · หลักฐานสดอยู่ใน branch `evidence-live`
