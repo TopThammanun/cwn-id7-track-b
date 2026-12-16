@@ -5,8 +5,8 @@
 ## 1. สรุปผู้บริหาร
 
 - **ส่งมอบแล้ว (ทดสอบผ่าน):** เว็บโหมดจำลองครบตาม "ข้อกำหนดของเว็บเพื่อการตรวจ" · เปิดด้วย 3 คำสั่งจาก clone ใหม่ได้ `/api/health` ใน 98 วินาที · Playwright **48/48 ผ่าน** (รวม Test Case ขั้นต่ำของโจทย์ 18/18) พร้อม GIF ทุกข้อ · โหมด `BUG_MODE=1` ถูกชุดทดสอบจับได้ 3 กติกาจาก 3 (R1 · R2 · G6) · unit test ของเว็บ 113/113 (กติกา + G5 timeout) · ซ้อมสคริปต์ฝั่ง GPU แบบออฟไลน์ 65/65
-- **รันบน GPU จริงแล้ว (16 ธ.ค. 2569 17:22–18:46 UTC · Vast.ai `66255660` · 2× RTX 4090 · Vietnam):** เทรน LoRA 2 epoch ใน 18 นาที · validation `macro_f1_category` **0.998** (Baseline 0.932 · +0.066) · ชุดวัดผลลับตอบครบ 200/200 ทั้ง 2 โมเดล ไม่มี error · ความจุ `c1` 2 · `c2` 256 · `c3` **512** คนพร้อมกันภายใต้ SLO · Failover **ผ่าน** (error ช่วง [40, 90) = 0) · ต่อเว็บโหมด GPU ส่ง 10 รายการแรกของ `ORDER` ได้สถานะครบ · GIF ฉาก GPU 3 ไฟล์ · หลักฐานสดใน `evidence-live` 584 heartbeat · timelapse `train.mp4` `eval.mp4` · sha256 ของไฟล์ผล 23 ไฟล์และ `adapter.tar.gz` ตรงกับ heartbeat ล่าสุด
-- **ยังค้าง:** วิดีโอย้อนตรวจ `vast_backcheck.mp4` · `vast_billing.csv` (ออกหลังลบเครื่อง 1–24 ชั่วโมง) · `results/cost.md` · tag และ Release `hw-final`
+- **รันบน GPU จริงแล้ว (16 ธ.ค. 2569 17:22–18:46 UTC · Vast.ai `66255660` · 2× RTX 4090 · Vietnam):** เทรน LoRA 2 epoch ใน 18 นาที · validation `macro_f1_category` **0.998** (Baseline 0.932 · +0.066) · ชุดวัดผลลับตอบครบ 200/200 ทั้ง 2 โมเดล ไม่มี error · ความจุ `c1` 2 · `c2` 256 · `c3` **512** คนพร้อมกันภายใต้ SLO · Failover **ผ่าน** (error ช่วง [40, 90) = 0) · ต่อเว็บโหมด GPU ส่ง 10 รายการแรกของ `ORDER` ได้สถานะครบ · GIF ฉาก GPU 3 ไฟล์ · หลักฐานสดใน `evidence-live` 584 heartbeat · timelapse `train.mp4` `eval.mp4` · `instances_empty.txt` · วิดีโอย้อนตรวจ (อัด 57 นาทีหลังลบเครื่อง) · sha256 ของไฟล์ผล 23 ไฟล์และ `adapter.tar.gz` ตรงกับ heartbeat ล่าสุด
+- **ยังค้าง:** `vast_billing.csv` (ออกหลังลบเครื่อง 1–24 ชั่วโมง) · `results/cost.md` · tag และ Release `hw-final`
 - **ข้อสรุป:** เว็บและชุดทดสอบ **ส่งมอบได้** ตาม Exit Criteria ทั้ง 6 ข้อของ Test Plan · NFR ด้านคุณภาพโมเดล (บน validation) และ Serving **ผ่านตามข้อมูลจริงบน GPU** (หัวข้อ 4) · ค่าบนชุดวัดผลลับรอ `hw_checker` · ส่งมอบทั้งระบบได้เมื่อปิดงานหัวข้อ 5 ครบ
 
 ## 2. ตาราง User Story → Requirement → Test Case → ผล
@@ -86,6 +86,8 @@ Failover (256 ผู้ใช้ · หยุด `8002` ที่วินาท
 | อาการ | สาเหตุ | แก้ |
 |---|---|---|
 | `train_qlora.py` ล้มตอน step แรก `RuntimeError: Failed to find C compiler` | image `pytorch/pytorch:*-runtime` ไม่มี gcc แต่ Triton ต้อง compile ตัวเรียก kernel | `apt-get install -y build-essential` ก่อนเทรน (เพิ่มในขั้นติดตั้งของ runbook) |
+| ช่อง 1 ของ timelapse เป็นหน้า Vast.ai ที่ยังไม่ล็อกอิน | storage state ของ Vast.ai พร้อมหลังช่วง `train` และ `eval` จบแล้ว | ภาพช่องอื่นและล็อกครบ · storage state ใช้กับวิดีโอย้อนตรวจได้ทัน |
+| วิดีโอย้อนตรวจ: หน้า Instances ไม่ว่าง และตาราง Invoices เห็นเลขท้ายบัตร | ตอนอัด เครื่องของแทร็ก A (`hw-7a-u59f6q`) ยังเช่าอยู่ · หน้า Billing แสดงแถวเติมเงินด้วยบัตร | หน้า Instances ไม่มีป้าย `hw-7b-rt7t0a` แล้ว (เห็นเฉพาะเครื่องแทร็ก A) · เบลอช่องคำอธิบายของแถว Invoices ด้วย ffmpeg หลังอัด (วินาทีที่ 3–28.5) ระบุใน commit ของ `evidence-live` |
 | เครื่องที่ค้นเจอบอกตำแหน่ง "South Carolina, US" แต่ IP เป็นของ China Mobile | ช่อง `geolocation` ของ Vast.ai มาจากผู้ให้เช่า | ตรวจ IP ของข้อเสนอก่อนเช่า (ใช้กับแทร็ก A) · เครื่องแทร็ก B ตรวจแล้วอยู่ Ho Chi Minh City จริง |
 
 ## 5. สิ่งที่ยังไม่ผ่านหรือยังไม่ได้ทำ
@@ -93,7 +95,6 @@ Failover (256 ผู้ใช้ · หยุด `8002` ที่วินาท
 | เรื่อง | สถานะ | ผลต่อการส่งมอบ |
 |---|---|---|
 | ค่าตัวชี้วัดบนชุดวัดผลลับ | รอ `hw_checker` (เราไม่มีเฉลย) · validation ผ่านเกณฑ์ | ไม่ขวางการส่งมอบ |
-| วิดีโอย้อนตรวจ `vast_backcheck.mp4` | ยังไม่มี | ต้องทำก่อนส่ง |
 | `vast_billing.csv` · `results/cost.md` | รอบิลของ Vast.ai (1–24 ชั่วโมงหลังลบเครื่อง) | ต้องทำก่อนส่ง |
 | tag และ Release `hw-final` (asset `adapter.tar.gz` sha256 `5cdf0b9b…`) | ยังไม่ได้สร้าง | ต้องทำก่อนส่ง |
 
