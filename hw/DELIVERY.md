@@ -5,7 +5,7 @@
 ## 1. สรุปผู้บริหาร
 
 - **ส่งมอบแล้ว (ทดสอบผ่าน):** เว็บโหมดจำลองครบตาม "ข้อกำหนดของเว็บเพื่อการตรวจ" · เปิดด้วย 3 คำสั่งจาก clone ใหม่ได้ `/api/health` ใน 98 วินาที · Playwright **48/48 ผ่าน** (รวม Test Case ขั้นต่ำของโจทย์ 18/18) พร้อม GIF ทุกข้อ · โหมด `BUG_MODE=1` ถูกชุดทดสอบจับได้ 3 กติกาจาก 3 (R1 · R2 · G6) · unit test ของเว็บ 113/113 (กติกา + G5 timeout) · ซ้อมสคริปต์ฝั่ง GPU แบบออฟไลน์ 65/65
-- **รันบน GPU จริงแล้ว (16 ธ.ค. 2569 17:22–18:46 UTC · Vast.ai `66255660` · 2× RTX 4090 · Vietnam):** เทรน LoRA 2 epoch ใน 18 นาที · validation `macro_f1_category` **0.998** (Baseline 0.932 · +0.066) · ชุดวัดผลลับตอบครบ 200/200 ทั้ง 2 โมเดล ไม่มี error · ความจุ `c1` 2 · `c2` 256 · `c3` **512** คนพร้อมกันภายใต้ SLO · Failover **ผ่าน** (error ช่วง [40, 90) = 0) · ต่อเว็บโหมด GPU ส่ง 10 รายการแรกของ `ORDER` ได้สถานะครบ · GIF ฉาก GPU 3 ไฟล์ · หลักฐานสดใน `evidence-live` 584 heartbeat · timelapse `train.mp4` `eval.mp4` · `instances_empty.txt` · วิดีโอย้อนตรวจ (อัด 57 นาทีหลังลบเครื่อง) · sha256 ของไฟล์ผล 23 ไฟล์และ `adapter.tar.gz` ตรงกับ heartbeat ล่าสุด
+- **รันบน GPU จริงแล้ว (16 ธ.ค. 2569 17:22–18:46 UTC · Vast.ai `66255660` · 2× RTX 4090 · Vietnam):** เทรน LoRA 2 epoch ใน 18 นาที · validation `macro_f1_category` **0.998** (Baseline 0.932 · +0.066) · ชุดวัดผลลับตอบครบ 200/200 ทั้ง 2 โมเดล ไม่มี error · ความจุ `c1` 2 · `c2` 256 · `c3` **512** คนพร้อมกันภายใต้ SLO · Failover **ผ่าน** (error ช่วง [40, 90) = 0) · ต่อเว็บโหมด GPU ส่ง 10 รายการแรกของ `ORDER` ได้สถานะครบ · GIF ฉาก GPU 3 ไฟล์ · หลักฐานสดใน `evidence-live` 584 heartbeat · timelapse `train.mp4` `eval.mp4` · `instances_empty.txt` · วิดีโอย้อนตรวจ (รอบแรก 57 นาทีหลังลบเครื่อง · อัดใหม่ให้หน้า Instances ว่างที่ 1 ชั่วโมง 57 นาที) · sha256 ของไฟล์ผล 23 ไฟล์และ `adapter.tar.gz` ตรงกับ heartbeat ล่าสุด
 - **ยังค้าง:** `vast_billing.csv` (ออกหลังลบเครื่อง 1–24 ชั่วโมง) · `results/cost.md` · tag และ Release `hw-final`
 - **ข้อสรุป:** เว็บและชุดทดสอบ **ส่งมอบได้** ตาม Exit Criteria ทั้ง 6 ข้อของ Test Plan · NFR ด้านคุณภาพโมเดล (บน validation) และ Serving **ผ่านตามข้อมูลจริงบน GPU** (หัวข้อ 4) · ค่าบนชุดวัดผลลับรอ `hw_checker` · ส่งมอบทั้งระบบได้เมื่อปิดงานหัวข้อ 5 ครบ
 
@@ -47,7 +47,7 @@ US-20 ถึง US-22 มีทั้งผลของ Test Case ในโห�
 | ชุด | ผล | หลักฐาน |
 |---|---|---|
 | Playwright โหมดจำลอง | 48/48 ผ่าน | [TEST-REPORT](test/TEST-REPORT.md) · GIF ใน [evidence/gif/](evidence/gif/) |
-| Playwright กับ `BUG_MODE=1` | ไม่ผ่าน 5 ข้อ · จับได้ 3 กติกาที่ต่างกัน (R1 · R2 · G6) | [BUG-HUNT](test/BUG-HUNT.md) |
+| Playwright กับ `BUG_MODE=1` | ไม่ผ่าน 6 ข้อ · จับได้ 3 กติกาที่ต่างกัน (R1 · R2 · G6) | [BUG-HUNT](test/BUG-HUNT.md) |
 | สำรวจตาม Charter | ทุก Charter มีผลที่คาดก่อนผลที่พบ | [CHARTERS](test/CHARTERS.md) · [EXPLORATION](test/EXPLORATION.md) |
 | รีวิวโค้ดไขว้ (Codex) | 3 รอบ · รอบ 1 – 2 พบ 18 ข้อ (รับแก้ 17 ชี้แจง 1) · รอบ 3 **APPROVED** (Low 2 ข้อ) | [plan/REPORT.md](plan/REPORT.md) |
 | รีวิว Test Plan ไขว้ค่าย (D3 · Codex `cyolo1`) | High 2 · Medium 22 · Low 4 · **High แก้ครบ 2/2** · Test Plan รุ่น 1.2 | [PLAN-REVIEW](test/PLAN-REVIEW.md) |
@@ -87,7 +87,7 @@ Failover (256 ผู้ใช้ · หยุด `8002` ที่วินาท
 |---|---|---|
 | `train_qlora.py` ล้มตอน step แรก `RuntimeError: Failed to find C compiler` | image `pytorch/pytorch:*-runtime` ไม่มี gcc แต่ Triton ต้อง compile ตัวเรียก kernel | `apt-get install -y build-essential` ก่อนเทรน (เพิ่มในขั้นติดตั้งของ runbook) |
 | ช่อง 1 ของ timelapse เป็นหน้า Vast.ai ที่ยังไม่ล็อกอิน | storage state ของ Vast.ai พร้อมหลังช่วง `train` และ `eval` จบแล้ว | ภาพช่องอื่นและล็อกครบ · storage state ใช้กับวิดีโอย้อนตรวจได้ทัน |
-| วิดีโอย้อนตรวจ: หน้า Instances ไม่ว่าง และตาราง Invoices เห็นเลขท้ายบัตร | ตอนอัด เครื่องของแทร็ก A (`hw-7a-u59f6q`) ยังเช่าอยู่ · หน้า Billing แสดงแถวเติมเงินด้วยบัตร | หน้า Instances ไม่มีป้าย `hw-7b-rt7t0a` แล้ว (เห็นเฉพาะเครื่องแทร็ก A) · เบลอช่องคำอธิบายของแถว Invoices ด้วย ffmpeg หลังอัด (วินาทีที่ 3–28.5) ระบุใน commit ของ `evidence-live` |
+| วิดีโอย้อนตรวจรอบแรก (57 นาทีหลังลบเครื่อง): หน้า Instances ไม่ว่าง และตาราง Invoices เห็นเลขท้ายบัตร | ตอนอัด เครื่องของแทร็ก A (`hw-7a-u59f6q`) ยังเช่าอยู่ · หน้า Billing แสดงแถวเติมเงินด้วยบัตร | อัดใหม่หลังลบเครื่องแทร็ก A (20:43–20:44 UTC · 1 ชั่วโมง 57 นาทีหลังลบเครื่องของข้อนี้ **เกินกรอบ 60 นาที**) หน้า Instances ว่าง และตัวเบลอของ dashboard เบลอเลขท้ายบัตรเอง (เพิ่มกฎในรอบนี้ · `npm run test:blur` 15/15) · ไฟล์รอบแรกยังอยู่ในประวัติของ `evidence-live` (commit `a24d675`) |
 | เครื่องที่ค้นเจอบอกตำแหน่ง "South Carolina, US" แต่ IP เป็นของ China Mobile | ช่อง `geolocation` ของ Vast.ai มาจากผู้ให้เช่า | ตรวจ IP ของข้อเสนอก่อนเช่า (ใช้กับแทร็ก A) · เครื่องแทร็ก B ตรวจแล้วอยู่ Ho Chi Minh City จริง |
 
 ## 5. สิ่งที่ยังไม่ผ่านหรือยังไม่ได้ทำ
@@ -97,6 +97,14 @@ Failover (256 ผู้ใช้ · หยุด `8002` ที่วินาท
 | ค่าตัวชี้วัดบนชุดวัดผลลับ | รอ `hw_checker` (เราไม่มีเฉลย) · validation ผ่านเกณฑ์ | ไม่ขวางการส่งมอบ |
 | `vast_billing.csv` · `results/cost.md` | รอบิลของ Vast.ai (1–24 ชั่วโมงหลังลบเครื่อง) | ต้องทำก่อนส่ง |
 | tag และ Release `hw-final` (asset `adapter.tar.gz` sha256 `5cdf0b9b…`) | ยังไม่ได้สร้าง | ต้องทำก่อนส่ง |
+
+### ข้อคลาดเคลื่อนที่พบหลังลบเครื่อง (ไม่แก้ไฟล์ใน `results/` เพราะ sha256 ถูกบันทึกใน heartbeat แล้ว)
+
+| ไฟล์ | สิ่งที่พบ | ค่าที่ถูก |
+|---|---|---|
+| `results/serving/SERVING.md` หัวข้อ 5 | เขียนว่าเว็บส่ง "210 คำขอ" ระหว่าง Failover | เว็บส่ง 210 **รายการ** (21 ชุด × 10) · ใน `nginx_access.log` เป็น **215 คำขอ** เพราะ Dispatcher ส่งซ้ำ 5 รายการที่สตรีมขาดตอน GPU 1 ถูกหยุด (G5) · ไม่กระทบตัวเลขของ `summary.json` ซึ่งคิดจาก `loadgen_raw.jsonl` เท่านั้น |
+| `results/train/COMPARE.md` | ข้อเสนอสิ่งที่ควรทำต่ออยู่ท้ายหัวข้อ 3 ไม่ได้อยู่ในหัวข้อ 4 (Overfitting) | ข้อเสนอเดิมใช้กับหัวข้อ 4 ด้วย: ตัด `reply` ของเป้าหมายที่ขอบประโยค · เพิ่มตัวอย่าง ORDER ที่มีคำว่า delivery/arrive · `val_loss` ยังลดอยู่ที่ epoch 2 จึงลองเทรน epoch ที่ 3 ได้ถ้าเวลาพอ |
+| `evidence/gif/gpu-e2e.gif` | หน้าผลมีแถวที่ 11 (item 3367 `[[ORDER:90:120]] where is it`) ค้างจากรอบทดสอบโหมดจำลองก่อนเช่าเครื่อง | `request_id` ของแถวนี้มาจาก NGINX ของโหมดจำลอง จึงไม่อยู่ใน `nginx_access.log` ของเครื่องที่เช่า · 10 รายการของขั้น C1 พบครบ ([E2E.md](results/deploy/E2E.md)) · อัดใหม่ไม่ได้เพราะลบเครื่องแล้ว · บทเรียน: เรียก `/api/test/reset` ก่อนสลับเป็นโหมด GPU |
 
 ## 6. ข้อสรุปตาม Exit Criteria
 

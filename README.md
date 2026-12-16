@@ -1,4 +1,3 @@
-```text
 แบบทดสอบจบการศึกษา Teaching CWN
 
 ชื่อ-นามสกุล: ธรรมนูญ อ้ายคำแดง
@@ -11,7 +10,6 @@ github.com/TopThammanun/cwn-id7-track-a
 
 แทร็ก B: ข้อ 5 SupportTriage
 github.com/TopThammanun/cwn-id7-track-b
-```
 
 ## SupportTriage · จัดหมวดคำขอความช่วยเหลือและสตรีมคำตอบร่าง (แทร็ก B · Qwen3-4B-Instruct-2507 + LoRA)
 
