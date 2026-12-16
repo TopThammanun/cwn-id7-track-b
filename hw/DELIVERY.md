@@ -4,10 +4,10 @@
 
 ## 1. สรุปผู้บริหาร
 
-- **ส่งมอบแล้ว (ทดสอบผ่าน):** เว็บโหมดจำลองครบตาม "ข้อกำหนดของเว็บเพื่อการตรวจ" · เปิดด้วย 3 คำสั่งจาก clone ใหม่ได้ `/api/health` ใน 98 วินาที · Playwright **47/47 ผ่าน** (รวม Test Case ขั้นต่ำของโจทย์ 18/18) พร้อม GIF ทุกข้อ · โหมด `BUG_MODE=1` ถูกชุดทดสอบจับได้ 3 จาก 3 · unit test ของกติกา 100/100 · ซ้อมสคริปต์ฝั่ง GPU แบบออฟไลน์ 65/65
+- **ส่งมอบแล้ว (ทดสอบผ่าน):** เว็บโหมดจำลองครบตาม "ข้อกำหนดของเว็บเพื่อการตรวจ" · เปิดด้วย 3 คำสั่งจาก clone ใหม่ได้ `/api/health` ใน 98 วินาที · Playwright **48/48 ผ่าน** (รวม Test Case ขั้นต่ำของโจทย์ 18/18) พร้อม GIF ทุกข้อ · โหมด `BUG_MODE=1` ถูกชุดทดสอบจับได้ 3 กติกาจาก 3 (R1 · R2 · G6) · unit test ของเว็บ 113/113 (กติกา + G5 timeout) · ซ้อมสคริปต์ฝั่ง GPU แบบออฟไลน์ 65/65
 - **พร้อมใช้แต่ยังไม่ได้รันจริง:** สคริปต์ระยะ M และ C ใน `hw/app/ai/` (เทรน · serving 2 GPU หลัง NGINX · วัดผลชุดลับ · loadgen · failover) และ Live Training Dashboard ใน `hw/app/dashboard/` · ผ่านการซ้อมกับเซิร์ฟเวอร์ปลอมและ NGINX จริงใน Docker แล้ว แต่ยังไม่ได้รันบน GPU
 - **ยังไม่ได้ทำ:** การเช่า GPU บน Vast.ai (ระยะ M · C · E1 และหลักฐานใน branch `evidence-live` นอกจากไฟล์ `TAG`) ตามที่ได้รับมอบหมายให้เว้นไว้ก่อน · ผลคุณภาพบนชุดวัดผลลับ ความจุ และ Failover บน GPU จึงยังไม่มี
-- **ข้อสรุป:** เว็บและชุดทดสอบ **ส่งมอบได้** ตาม Exit Criteria ทั้ง 5 ข้อของ Test Plan · ระบบทั้งระบบ **ยังส่งมอบไม่ได้** จนกว่าจะเช่า GPU แล้วได้หลักฐานของ NFR ด้านคุณภาพโมเดลและ Serving (หัวข้อ 5)
+- **ข้อสรุป:** เว็บและชุดทดสอบ **ส่งมอบได้** ตาม Exit Criteria ทั้ง 6 ข้อของ Test Plan · ระบบทั้งระบบ **ยังส่งมอบไม่ได้** จนกว่าจะเช่า GPU แล้วได้หลักฐานของ NFR ด้านคุณภาพโมเดลและ Serving (หัวข้อ 5)
 
 ## 2. ตาราง User Story → Requirement → Test Case → ผล
 
@@ -30,8 +30,8 @@
 | US-13 แก้ป้าย เหตุผล ≥ 10 เก็บป้ายเดิม | Must | FR-02 · FR-11 · BR-G8 · BR-G12 · NFR-10 | TC-G8-1 · TC-G8-2 · TC-G8-3 | ผ่าน 3/3 |
 | US-14 รายงานรายวัน สีแดง < 60.0 | Must | FR-02 · FR-12 · BR-G9 · BR-G10 · BR-G12 · NFR-09 | TC-G9-1 · TC-G10-1 | ผ่าน 2/2 |
 | US-15 CSV | Must | FR-13 · BR-G11 · NFR-07 | TC-G11-1 | ผ่าน 1/1 |
-| US-16 ลองซ้ำไม่เกิน 3 ครั้ง | Must | FR-05 · FR-07 · FR-16 · BR-G5 · NFR-10 | TC-G5-1 · TC-G5-2 | ผ่าน 2/2 |
-| US-17 เพดาน 200 + `Retry-After` · ด่วนรับเสมอ | Must | FR-03 · FR-14 · BR-G6 | TC-G6-1 | ผ่าน 1/1 |
+| US-16 ลองซ้ำไม่เกิน 3 ครั้ง | Must | FR-05 · FR-07 · FR-16 · BR-G5 · NFR-10 | TC-G5-1 · TC-G5-2 · unit test G5 | ผ่าน 2/2 |
+| US-17 เพดาน 200 + `Retry-After` · ด่วนรับเสมอ | Must | FR-03 · FR-14 · BR-G6 | TC-G6-1 · TC-G6-2 | ผ่าน 2/2 |
 | US-18 หน้าสถานะระบบสำหรับไอที | Must | FR-02 · FR-14 · FR-15 · BR-G12 · NFR-07 | TC-TEL-1 · TC-G12-2 · TC-G12-3 | ผ่าน 3/3 |
 | US-19 ข้อความไม่ออกนอกระบบ · key ไม่หลุด | Must | FR-05 · FR-15 · BR-G12 · NFR-07 · NFR-08 | TC-TEL-1 (ทุกคำขอผ่าน NGINX ที่ตรวจ key) · TC-G12-2 | ผ่าน 2/2 |
 | US-20 GPU ใบหนึ่งดับ อีกใบรับต่อ · ลบเครื่อง | Must | FR-14 · FR-16 · FR-18 · BR-G5 · NFR-05 · NFR-10 | TC-FO-1 | ผ่าน 1/1 |
@@ -46,11 +46,12 @@
 
 | ชุด | ผล | หลักฐาน |
 |---|---|---|
-| Playwright โหมดจำลอง | 47/47 ผ่าน | [TEST-REPORT](test/TEST-REPORT.md) · GIF ใน [evidence/gif/](evidence/gif/) |
-| Playwright กับ `BUG_MODE=1` | ไม่ผ่าน 5 ข้อ · จับบั๊กได้ 3/3 | [BUG-HUNT](test/BUG-HUNT.md) |
+| Playwright โหมดจำลอง | 48/48 ผ่าน | [TEST-REPORT](test/TEST-REPORT.md) · GIF ใน [evidence/gif/](evidence/gif/) |
+| Playwright กับ `BUG_MODE=1` | ไม่ผ่าน 5 ข้อ · จับได้ 3 กติกาที่ต่างกัน (R1 · R2 · G6) | [BUG-HUNT](test/BUG-HUNT.md) |
 | สำรวจตาม Charter | ทุก Charter มีผลที่คาดก่อนผลที่พบ | [CHARTERS](test/CHARTERS.md) · [EXPLORATION](test/EXPLORATION.md) |
-| รีวิวโค้ดไขว้ (Codex) | 2 รอบ 18 ข้อ · รับแก้ 17 ข้อ ชี้แจง 1 ข้อ | [plan/REPORT.md](plan/REPORT.md) |
-| รีวิว Test Plan ไขว้ค่าย (D3) | ดู [PLAN-REVIEW](test/PLAN-REVIEW.md) | — |
+| รีวิวโค้ดไขว้ (Codex) | 3 รอบ · รอบ 1 – 2 พบ 18 ข้อ (รับแก้ 17 ชี้แจง 1) · รอบ 3 **APPROVED** (Low 2 ข้อ) | [plan/REPORT.md](plan/REPORT.md) |
+| รีวิว Test Plan ไขว้ค่าย (D3 · Codex `cyolo1`) | High 2 · Medium 22 · Low 4 · **High แก้ครบ 2/2** · Test Plan รุ่น 1.2 | [PLAN-REVIEW](test/PLAN-REVIEW.md) |
+| unit test ของเว็บ | 113/113 ผ่าน (รวม G5 13 ข้อด้วยนาฬิกาปลอม) | `cd hw/app/web && npm run test:unit` |
 
 ## 4. ผล Serving
 
@@ -73,9 +74,10 @@
 | รหัส | เงื่อนไข | ผล |
 |---|---|---|
 | EC-1 | Test Case ขั้นต่ำของโจทย์ผ่าน 100% | ✅ 18/18 |
-| EC-2 | ผ่าน ≥ 95% และไม่มี "เว็บผิด" ระดับ High ค้าง | ✅ 47/47 |
+| EC-2 | ผ่าน ≥ 95% · ทุกข้อ P1 ผ่าน · ไม่มี "เว็บผิด" | ✅ 48/48 |
 | EC-3 | ทุก FR และ BR มี Test Case | ✅ ตาราง 6.1–6.2 ใน TEST-PLAN |
-| EC-4 | จับบั๊กของ `BUG_MODE=1` ได้ ≥ 3/3 | ✅ 3/3 |
+| EC-4 | `BUG_MODE=1` จับได้ ≥ 3 กติกาที่ต่างกัน | ✅ 3 (R1 · R2 · G6) |
 | EC-5 | 30 รายการ ≤ 60 วินาที · health ≤ 600 วินาทีจาก clone ใหม่ | ✅ TC-G1-1 · 98 วินาที |
+| EC-6 | unit test ของเว็บผ่านทั้งหมด | ✅ 113/113 |
 
 **ส่งมอบเว็บโหมดจำลองได้** (ผ่าน Exit Criteria ครบ ไม่ขัดกับผลใน TEST-REPORT) · **ยังไม่ส่งมอบทั้งระบบ** เพราะ NFR ด้านคุณภาพโมเดลและ Serving ยังไม่มีข้อมูลจาก GPU (หัวข้อ 4–5) · ขั้นต่อไปตาม runbook [`hw/app/ai/README.md`](app/ai/README.md)
