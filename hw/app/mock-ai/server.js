@@ -2,7 +2,8 @@
 // The result comes from a prefix in the customer text: "[[CATEGORY:conf_pct:reply_len]] text".
 // No prefix = ORDER:90:120 · intent = first intent of the category · reply = "x" × reply_len streamed
 // 10 characters per chunk every 100 ms · logprob of the category token = ln((conf_pct + 0.5) / 100).
-// "poison" in the text -> HTTP 500 every time · "fail2" -> HTTP 500 while X-Attempt <= 2.
+// "poison" in the text -> HTTP 500 every time · "fail1" / "fail2" -> HTTP 500 while X-Attempt <= 1 / 2
+// "hold<seconds>" (e.g. hold50) -> start answering that many seconds later (keeps the item PROCESSING, < 60 s).
 const http = require("node:http");
 const crypto = require("node:crypto");
 
@@ -90,9 +91,10 @@ const server = http.createServer((req, res) => {
     const attempt = Number(req.headers["x-attempt"] || 1);
     const model = String(body.model || "triage");
     const id = "chatcmpl-" + crypto.randomBytes(8).toString("hex");
-    await sleep(DELAY_MS);
     const lower = text.toLowerCase();
-    if (lower.includes("poison") || (lower.includes("fail2") && attempt <= 2)) {
+    const hold = /hold(\d{1,2})/.exec(lower);
+    await sleep(DELAY_MS + (hold ? Number(hold[1]) * 1000 : 0));
+    if (lower.includes("poison") || (lower.includes("fail1") && attempt <= 1) || (lower.includes("fail2") && attempt <= 2)) {
       res.writeHead(500, { "Content-Type": "application/json" });
       return res.end(JSON.stringify({ error: `mock failure (attempt ${attempt})` }));
     }

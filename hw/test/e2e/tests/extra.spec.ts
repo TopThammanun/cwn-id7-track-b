@@ -54,7 +54,7 @@ test("TC-AI-1 ซ้อมสคริปต์ฝั่ง GPU แบบออ�
   await hold(page, 2500);
   expect(ok, out.slice(-2000)).toBe(true);
   expect(summary).toMatch(/\d+ passed/);
-  expect(summary).not.toMatch(/failed|error/);
+  expect(summary).not.toMatch(/failed|error|skipped|xfail|xpass|deselected/);
 });
 
 test("TC-DASH-1 Live Training Dashboard โหมด demo มี 4 ช่องและมุมจอครบ", async ({ page }) => {

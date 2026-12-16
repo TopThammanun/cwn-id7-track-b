@@ -1,3 +1,4 @@
+import { timedCall } from "./attempts";
 import { buildMessages } from "./prompt";
 
 export interface TokenLogprob {
@@ -29,8 +30,6 @@ export interface AiResult {
   ttftMs: number | null;
   error: string | null;
 }
-
-const TIMEOUT_MS = 60_000; // G5: more than 60 s (to the last chunk) counts as a failed attempt
 
 /** The reply value seen so far in a partial JSON text such as {"category": "X", "intent": "y", "reply": "abc */
 export function partialReply(text: string): string {
@@ -97,8 +96,6 @@ export async function chat(
   onDelta: (reply: string, ttftMs: number) => void,
 ): Promise<AiResult> {
   const base = (process.env.AI_BASE_URL || "http://nginx:8080").replace(/\/$/, "");
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   const sent = Date.now();
   let upstream: string | null = null;
   let requestId: string | null = null;
@@ -106,10 +103,11 @@ export async function chat(
   const fail = (httpStatus: number, error: string): AiResult => ({
     ok: false, httpStatus, upstream, requestId, raw: null, answer: null, reply: null, ttftMs, error,
   });
-  try {
+  // G5: no [DONE] within 60 s (to the last chunk) -> aborted -> failed attempt
+  const t = await timedCall(async (signal): Promise<AiResult> => {
     const res = await fetch(`${base}/v1/chat/completions`, {
       method: "POST",
-      signal: ctrl.signal,
+      signal,
       headers: {
         Authorization: `Bearer ${process.env.AI_API_KEY || ""}`,
         "Content-Type": "application/json",
@@ -196,9 +194,6 @@ export async function chat(
       ttftMs,
       error: null,
     };
-  } catch (err) {
-    return fail(0, ctrl.signal.aborted ? "timeout > 60 s" : `connect: ${(err as Error).message}`);
-  } finally {
-    clearTimeout(timer);
-  }
+  });
+  return t.ok ? t.value : fail(0, t.timedOut ? "timeout > 60 s" : `connect: ${t.error.message}`);
 }

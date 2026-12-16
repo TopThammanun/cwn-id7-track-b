@@ -2,7 +2,8 @@
 // NGINX (G5: up to 3 attempts), stores the model result and the status computed by lib/rules.ts.
 import { q, tx } from "./db";
 import { bus, generation } from "./bus";
-import { chat } from "./ai";
+import { runAttempts } from "./attempts";
+import { chat, type AiResult } from "./ai";
 import { recordUpstream } from "./telemetry";
 import { evaluate, MAX_ATTEMPTS, MAX_URGENT_STREAK } from "./rules";
 
@@ -72,36 +73,44 @@ export async function processItem(item: Picked): Promise<void> {
   let lastError = `interrupted after ${item.attempts} attempts`;
   try {
     // G5 budget counts attempts made before a restart too (attempts is stored before each call)
-    for (let attempt = item.attempts + 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
-      await q("UPDATE items SET attempts = $2 WHERE id = $1", [item.id, attempt]);
-      bus().emit(`item:${item.id}`, { type: "attempt", attempt });
-      const r = await chat(item.content_text, attempt, (reply, ttftMs) => {
-        drafts.__hwDrafts!.set(item.id, { reply, ttftMs });
-        bus().emit(`item:${item.id}`, { type: "draft", reply, ttftMs });
-      });
-      await recordUpstream(r.upstream, r.httpStatus, gen);
-      if (r.ok && r.answer && r.raw) {
-        const { status, reasons } = evaluate(r.answer, item.content_text);
-        await q(
-          `UPDATE items SET status = $2, original_status = $2, raw = $3, answer = $4, reasons = $5,
-                  upstream = $6, request_id = $7, reply = $8, ttft_ms = $9, error = NULL, finished_at = now()
-            WHERE id = $1`,
-          [item.id, status, JSON.stringify(r.raw), JSON.stringify(r.answer), reasons.join(" · "), r.upstream,
-            r.requestId, r.reply, r.ttftMs],
-        );
-        bus().emit(`item:${item.id}`, { type: "done", status, reply: r.reply, ttftMs: r.ttftMs });
-        bus().emit("item", { id: item.id, status });
-        return;
-      }
-      lastError = r.error ?? "failed";
-      await q("UPDATE items SET upstream = $2, request_id = $3, error = $4, ttft_ms = $5 WHERE id = $1", [
-        item.id,
-        r.upstream,
-        r.requestId,
-        `attempt ${attempt}: ${lastError}`,
-        r.ttftMs,
-      ]);
-      if (attempt < MAX_ATTEMPTS) await sleep(300);
+    const { result: r } = await runAttempts<AiResult>(
+      item.attempts + 1,
+      MAX_ATTEMPTS,
+      async (attempt) => {
+        await q("UPDATE items SET attempts = $2 WHERE id = $1", [item.id, attempt]);
+        bus().emit(`item:${item.id}`, { type: "attempt", attempt });
+        const res = await chat(item.content_text, attempt, (reply, ttftMs) => {
+          drafts.__hwDrafts!.set(item.id, { reply, ttftMs });
+          bus().emit(`item:${item.id}`, { type: "draft", reply, ttftMs });
+        });
+        await recordUpstream(res.upstream, res.httpStatus, gen);
+        const ok = res.ok && !!res.answer && !!res.raw;
+        if (!ok) {
+          lastError = res.error ?? "failed";
+          await q("UPDATE items SET upstream = $2, request_id = $3, error = $4, ttft_ms = $5 WHERE id = $1", [
+            item.id,
+            res.upstream,
+            res.requestId,
+            `attempt ${attempt}: ${lastError}`,
+            res.ttftMs,
+          ]);
+        }
+        return { ...res, ok };
+      },
+      () => sleep(300),
+    );
+    if (r?.ok && r.answer && r.raw) {
+      const { status, reasons } = evaluate(r.answer, item.content_text);
+      await q(
+        `UPDATE items SET status = $2, original_status = $2, raw = $3, answer = $4, reasons = $5,
+                upstream = $6, request_id = $7, reply = $8, ttft_ms = $9, error = NULL, finished_at = now()
+          WHERE id = $1`,
+        [item.id, status, JSON.stringify(r.raw), JSON.stringify(r.answer), reasons.join(" · "), r.upstream,
+          r.requestId, r.reply, r.ttftMs],
+      );
+      bus().emit(`item:${item.id}`, { type: "done", status, reply: r.reply, ttftMs: r.ttftMs });
+      bus().emit("item", { id: item.id, status });
+      return;
     }
     // G5: 3 failed attempts -> ERROR, no 4th call
     await q(

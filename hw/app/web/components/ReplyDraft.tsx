@@ -15,6 +15,7 @@ export default function ReplyDraft({
   const [ttft, setTtft] = useState<number | null>(initialTtft);
   const [chunks, setChunks] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [stream, setStream] = useState("idle"); // idle → open (first snapshot received) → closed
 
   useEffect(() => {
     if (FINAL.includes(initialStatus)) return;
@@ -22,6 +23,7 @@ export default function ReplyDraft({
     const take = (e: MessageEvent) => JSON.parse(e.data) as { status?: string; reply?: string | null; ttftMs?: number | null };
     es.addEventListener("snapshot", (e) => {
       const d = take(e as MessageEvent);
+      setStream("open");
       if (d.status) setStatus(d.status);
       if (d.reply) setReply(d.reply);
       if (d.ttftMs) setTtft(d.ttftMs);
@@ -40,6 +42,7 @@ export default function ReplyDraft({
     es.addEventListener("done", (e) => {
       const d = take(e as MessageEvent);
       es.close();
+      setStream("closed");
       if (d.reply != null) setReply(d.reply);
       if (d.ttftMs) setTtft(d.ttftMs);
       if (d.status) setStatus(d.status);
@@ -55,7 +58,7 @@ export default function ReplyDraft({
         {!FINAL.includes(status) && <span className="hint"> · กำลังสตรีมคำตอบร่าง ({chunks} chunk)</span>}
       </p>
       <h3 style={{ margin: "14px 0 6px" }}>คำตอบร่าง</h3>
-      <pre data-testid="reply-draft" data-ttft-ms={ttft ?? ""} className="draft">{reply}</pre>
+      <pre data-testid="reply-draft" data-ttft-ms={ttft ?? ""} data-stream={stream} className="draft">{reply}</pre>
       <div className="row">
         <button className="small" data-testid="reply-copy" disabled={!FINAL.includes(status) || !reply}
           onClick={async () => {

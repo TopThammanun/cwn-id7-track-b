@@ -39,37 +39,46 @@ test("TC-SSE-1 คำตอบร่างใน reply-draft ยาวขึ้�
   await reset(page);
   await login(page, "staff1");
   await setPaused(page, true);
-  expect((await submitUI(page, ["[[ORDER:90:120]] where is it"])).status).toBe(201);
-  await page.goto("/results");
-  await page.getByTestId("result-open").first().click();
-  await page.waitForURL(/\/items\/\d+$/);
-  const draft = page.getByTestId("reply-draft");
-  await expect(draft).toHaveText("");
-  // record every change of the draft length until the item status becomes final
-  await page.evaluate(() => {
-    const w = window as unknown as { __lens: number[]; __finalAt: number | null };
-    w.__lens = [];
-    w.__finalAt = null;
-    const el = document.querySelector('[data-testid="reply-draft"]')!;
-    const st = () => document.querySelector('[data-testid="item-status"]')?.getAttribute("data-status") ?? "";
-    new MutationObserver(() => {
-      const n = (el.textContent ?? "").length;
-      if (w.__finalAt === null && n !== w.__lens.at(-1)) w.__lens.push(n);
-      if (w.__finalAt === null && ["OK", "WARN", "ALERT", "INVALID", "ERROR"].includes(st())) w.__finalAt = w.__lens.length;
-    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true });
-  });
-  await setPaused(page, false);
-  await expect(page.getByTestId("item-status")).toHaveAttribute("data-status", "OK", { timeout: 30_000 });
-  const { lens, finalAt } = await page.evaluate(() => {
-    const w = window as unknown as { __lens: number[]; __finalAt: number | null };
-    return { lens: w.__lens, finalAt: w.__finalAt };
-  });
-  const before = lens.slice(0, finalAt ?? lens.length);
-  const growths = before.filter((n, i) => i > 0 && n > before[i - 1]).length + (before[0] > 0 ? 1 : 0);
-  expect(growths, `draft lengths ${JSON.stringify(lens)}`).toBeGreaterThanOrEqual(3);
-  await expect(draft).toHaveText("x".repeat(120));
-  const ttft = await draft.getAttribute("data-ttft-ms");
-  expect(ttft).toMatch(/^\d+$/);
-  expect(Number(ttft)).toBeGreaterThan(0);
-  await hold(page, 1500);
+  try {
+    expect((await submitUI(page, ["[[ORDER:90:120]] where is it"])).status).toBe(201);
+    await page.goto("/results");
+    await page.getByTestId("result-open").first().click();
+    await page.waitForURL(/\/items\/\d+$/);
+    const draft = page.getByTestId("reply-draft");
+    await expect(draft).toHaveText("");
+    // the EventSource has its first "snapshot" (subscribed) before the Dispatcher may start the item
+    await expect(draft).toHaveAttribute("data-stream", "open");
+    // count only strictly increasing draft lengths seen while the status is not final yet
+    await page.evaluate(() => {
+      const w = window as unknown as { __lens: number[]; __final: boolean };
+      w.__lens = [];
+      w.__final = false;
+      const el = document.querySelector('[data-testid="reply-draft"]')!;
+      const st = () => document.querySelector('[data-testid="item-status"]')?.getAttribute("data-status") ?? "";
+      new MutationObserver(() => {
+        if (w.__final) return;
+        if (["OK", "WARN", "ALERT", "INVALID", "ERROR"].includes(st())) {
+          w.__final = true; // a growth that lands together with the final status is not counted
+          return;
+        }
+        const n = (el.textContent ?? "").length;
+        if (n > (w.__lens.at(-1) ?? 0)) w.__lens.push(n);
+      }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true });
+    });
+    await setPaused(page, false);
+    await expect(page.getByTestId("item-status")).toHaveAttribute("data-status", "OK", { timeout: 30_000 });
+    const { lens, final } = await page.evaluate(() => {
+      const w = window as unknown as { __lens: number[]; __final: boolean };
+      return { lens: w.__lens, final: w.__final };
+    });
+    expect(final, "the change to the final status was observed").toBe(true);
+    expect(lens.length, `draft lengths before the final status ${JSON.stringify(lens)}`).toBeGreaterThanOrEqual(3);
+    await expect(draft).toHaveText("x".repeat(120));
+    const ttft = await draft.getAttribute("data-ttft-ms");
+    expect(ttft).toMatch(/^\d+$/);
+    expect(Number(ttft)).toBeGreaterThan(0);
+    await hold(page, 1500);
+  } finally {
+    await setPaused(page, false);
+  }
 });
