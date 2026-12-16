@@ -1,0 +1,2020 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\playwright.config.ts",
+    "rootDir": "C:/Work/cwn-id7-track-b/hw/test/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Work/cwn-id7-track-b/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Work/cwn-id7-track-b/hw/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\tests",
+        "snapshotDir": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "common.spec.ts",
+      "file": "common.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-ENV-1 /api/health ตอบ ok และ build-stamp ครบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2439,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:34:59.935Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-ENV-1-api-health-ตอบ-ok-และ-build-stamp-ครบ\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-2acc7fc0573ec7d9ead9",
+          "file": "common.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "TC-AUTH-1 เข้าสู่ระบบได้ครบ 4 บัญชีและไปหน้าตามบทบาท",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3403,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:02.485Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-AUTH-1-เข้าสู่ระบบได้ครบ-4-บัญชีและไปหน้าตามบทบาท\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-72924b7a42ffe3203820",
+          "file": "common.spec.ts",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "TC-AUTH-2 รหัสผ่านผิดเข้าไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1630,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:05.898Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-AUTH-2-รหัสผ่านผิดเข้าไม่ได้\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-105c52f08be39dd8aa2a",
+          "file": "common.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-1 ชุด 30 ข้อความรับ และได้สถานะสุดท้ายครบใน 60 วินาที",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4884,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:07.536Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G1-1-ชุด-30-ข้อค-0b989-สถานะสุดท้ายครบใน-60-วินาที\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-2885480665c6297e72e0",
+          "file": "common.spec.ts",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-2 ชุด 31 ข้อความถูกปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:12.428Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G1-2-ชุด-31-ข้อความถูกปฏิเสธทั้งชุด\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-8bc860924febd34bb760",
+          "file": "common.spec.ts",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-3 ชุดว่าง (0 ข้อความ) ถูกปฏิเสธ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3244,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:16.529Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G1-3-ชุดว่าง-0-ข้อความ-ถูกปฏิเสธ\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-9c598aaa6f6860bc3ef8",
+          "file": "common.spec.ts",
+          "line": 82,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-1 ข้อความยาว 500 ตัวอักษรพอดี (มีภาษาไทย) รับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4658,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:19.782Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G2-1-ข้อความยาว-500-ตัวอักษรพอดี-มีภาษาไทย-รับ\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-c8b95941f62071d8c5be",
+          "file": "common.spec.ts",
+          "line": 93,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-2 มีข้อความ 501 ตัวอักษร 1 บรรทัด ปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3240,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:24.448Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G2-2-มีข้อความ-501-ตัวอักษร-1-บรรทัด-ปฏิเสธทั้งชุด\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-52cf4e6e735b530771be",
+          "file": "common.spec.ts",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-3 มีบรรทัดว่างแทรก ปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3240,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:27.697Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G2-3-มีบรรทัดว่างแทรก-ปฏิเสธทั้งชุด\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-4f27d551f0c8303f4df5",
+          "file": "common.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-1 ชุดด่วน 5 ข้อความรับ และ data-urgent=true",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4702,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:30.944Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G3-1-ชุดด่วน-5-ข้อความรับ-และ-data-urgent-true\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-89a49bf26dcfe870d5a8",
+          "file": "common.spec.ts",
+          "line": 131,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-2 ชุดด่วน 6 ข้อความถูกปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3276,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:35.655Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G3-2-ชุดด่วน-6-ข้อความถูกปฏิเสธทั้งชุด\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-c36cd2db937453313ad8",
+          "file": "common.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-1 ลำดับ 4:1 ด่วนติดกันไม่เกิน 4 ขณะมีงานปกติรอ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5052,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:38.937Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G4-1-ลำดับ-4-1-ด่วนติดกันไม่เกิน-4-ขณะมีงานปกติรอ\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-9de1f1d21862ddd27ae2",
+          "file": "common.spec.ts",
+          "line": 152,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-1 fail2 ล้ม 2 ครั้งแล้วครั้งที่ 3 สำเร็จ data-attempts=3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5640,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:43.996Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G5-1-fail2-ล้ม-2-3a7b8-ี่-3-สำเร็จ-data-attempts-3\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-1b7e9cfda0113dd10e14",
+          "file": "common.spec.ts",
+          "line": 179,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-2 poison ล้มครบ 3 ครั้งเป็น ERROR รายการอื่นได้ผลครบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:49.645Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G5-2-poison-ล้มค-9c208-็น-ERROR-รายการอื่นได้ผลครบ\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-36762c89e4d61eff848b",
+          "file": "common.spec.ts",
+          "line": 189,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-1 งานปกติค้าง 199/200 รับ · 201 ได้ 429 Retry-After 60 · ชุดด่วนยังรับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3013,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:54.480Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G6-1-งานปกติค้าง-730f1-ry-After-60-·-ชุดด่วนยังรับ\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-d4c9acb510014e8af8fc",
+          "file": "common.spec.ts",
+          "line": 201,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-1 เหตุผล 9 ตัวอักษรถูกปฏิเสธ ป้ายไม่เปลี่ยน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6856,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:35:57.504Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G8-1-เหตุผล-9-ตัวอักษรถูกปฏิเสธ-ป้ายไม่เปลี่ยน\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-51468fd5dd2b84bae049",
+          "file": "common.spec.ts",
+          "line": 225,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-2 เหตุผล 10 และ 11 ตัวอักษรรับ ป้ายเดิมยังอยู่",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6307,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:36:04.366Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G8-2-เหตุผล-10-และ-11-ตัวอักษรรับ-ป้ายเดิมยังอยู่\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-f3d900a4504bab296e37",
+          "file": "common.spec.ts",
+          "line": 245,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-3 staff ไม่เห็นปุ่มแก้ป้าย และ staff/admin เรียก API แก้ป้ายได้ 403",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4907,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:36:10.681Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G8-3-staff-ไม่เห-80980-in-เรียก-API-แก้ป้ายได้-403\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-7edaba638c75675ff849",
+          "file": "common.spec.ts",
+          "line": 270,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-1 อัตราปกติไม่นับ INVALID/ERROR · NA เมื่อไม่มีข้อมูล · เปลี่ยนตามการแก้ป้าย",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6176,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:36:15.593Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G9-1-อัตราปกติไม-dad15-อมูล-·-เปลี่ยนตามการแก้ป้าย\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-401c5ba042f04550e102",
+          "file": "common.spec.ts",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "TC-G10-1 สีแดงที่ 59.9 · ไม่แดงที่ 60.0 และ 60.1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14792,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:36:21.777Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G10-1-สีแดงที่-59-9-·-ไม่แดงที่-60-0-และ-60-1\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-ff477aea8332e6ffd192",
+          "file": "common.spec.ts",
+          "line": 312,
+          "column": 1
+        },
+        {
+          "title": "TC-G11-1 ปุ่มดาวน์โหลด CSV คอลัมน์และตัวเลขตรงกับ report-row",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8103,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:36:36.577Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G11-1-ปุ่มดาวน์โ-af928-์และตัวเลขตรงกับ-report-row\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-6cdcfa7ad0bb5d39b940",
+          "file": "common.spec.ts",
+          "line": 338,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-1 staff2 ไม่เห็นข้อความของ U1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7821,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:36:44.688Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G12-1-staff2-ไม่เห็นข้อความของ-U1\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-2160369228863d369a79",
+          "file": "common.spec.ts",
+          "line": 361,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-2 admin1 ส่งงาน ดูผล ดูรายงานไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:36:52.515Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G12-2-admin1-ส่งงาน-ดูผล-ดูรายงานไม่ได้\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-35c861a304770cd4c24d",
+          "file": "common.spec.ts",
+          "line": 374,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-3 staff1 เปิด /telemetry และ /report ไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2709,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:36:55.794Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-G12-3-staff1-เปิด-telemetry-และ-report-ไม่ได้\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-3e4b816efeb93912d4ee",
+          "file": "common.spec.ts",
+          "line": 386,
+          "column": 1
+        },
+        {
+          "title": "TC-TEL-1 ส่ง 30 ข้อความ upstream 2 กลุ่ม GPU ได้งานทั้งคู่ และ request id อยู่ใน nginx_access.log",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4984,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:36:58.511Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-TEL-1-ส่ง-30-ข้อ-f183f--id-อยู่ใน-nginx-access-log\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-a00926feb35bc97566b1",
+          "file": "common.spec.ts",
+          "line": 397,
+          "column": 1
+        },
+        {
+          "title": "TC-FO-1 หยุด mock-ai-1 แล้วส่ง 20 ข้อความ ได้ผลครบไม่มี ERROR",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16738,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:37:03.502Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\common-TC-FO-1-หยุด-mock-a-05973-ข้อความ-ได้ผลครบไม่มี-ERROR\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3da15e492f7d2a4f7ef-dbddca29623a4123ff5e",
+          "file": "common.spec.ts",
+          "line": 422,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "extra.spec.ts",
+      "file": "extra.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-UI-1 ตัวกรองสถานะบน /results · ปุ่มคัดลอกคำตอบร่าง · staff ทีมอื่นเปิดหน้ารายละเอียดไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7417,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:37:20.263Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\extra-TC-UI-1-ตัวกรองสถานะ-13bc9-ื่นเปิดหน้ารายละเอียดไม่ได้\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3ceb5609a46ce8f48c6-dadf1dadb50ab23eb22a",
+          "file": "extra.spec.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "TC-AI-1 ซ้อมสคริปต์ฝั่ง GPU แบบออฟไลน์ (เตรียมข้อมูล · prompt · parse · วัดผล · loadgen สตรีม · failover) ผ่านทุกข้อ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 45767,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:37:27.687Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\extra-TC-AI-1-ซ้อมสคริปต์ฝ-4903f-สตรีม-·-failover-ผ่านทุกข้อ\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3ceb5609a46ce8f48c6-daaf8720b7aa2ce33c26",
+          "file": "extra.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "TC-DASH-1 Live Training Dashboard โหมด demo มี 4 ช่องและมุมจอครบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6401,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:38:13.461Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\extra-TC-DASH-1-Live-Train-b7be7-ด-demo-มี-4-ช่องและมุมจอครบ\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3ceb5609a46ce8f48c6-d490ed9539222e73341a",
+          "file": "extra.spec.ts",
+          "line": 60,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "rules.spec.ts",
+      "file": "rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 \"[[REFUND:74:120]] refund please\" → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4890,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:38:19.890Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R1-1-REFUND-74-120-refund-please-→-WARN\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-a989b449ece43a11750d",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-2 \"[[REFUND:75:120]] refund please\" → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:38:24.790Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R1-2-REFUND-75-120-refund-please-→-ALERT\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-511078047e4cbb13e2de",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-3 \"[[REFUND:76:120]] refund please\" → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4698,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:38:29.497Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R1-3-REFUND-76-120-refund-please-→-ALERT\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-abb69491fd148c7a76ce",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-4 \"[[CANCEL:75:120]] what is the cancellation fee\" → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4733,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:38:34.201Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R1-4-CANCEL-75-12-d2d91-he-cancellation-fee-→-ALERT\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-31b042c68b4acaec349a",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-5 \"[[PAYMENT:75:120]] my payment failed\" → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4726,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:38:38.941Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R1-5-PAYMENT-75-120-my-payment-failed-→-ALERT\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-bff8e841d81770511c11",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-1 \"[[ORDER:59:120]] where is it\" → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4726,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:38:43.677Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R2-1-ORDER-59-120-where-is-it-→-WARN\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-5631a3e893b3bf5f4966",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-2 \"[[ORDER:60:120]] where is it\" → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4714,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:38:48.410Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R2-2-ORDER-60-120-where-is-it-→-OK\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-caca606821c540c56768",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-3 \"[[ORDER:61:120]] where is it\" → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4694,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:38:53.131Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R2-3-ORDER-61-120-where-is-it-→-OK\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-5a1ab16eef071cf08be9",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-1 \"[[ORDER:90:19]] where is it\" → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3707,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:38:57.831Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R3-1-ORDER-90-19-where-is-it-→-WARN\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-0d80903892de61f1143a",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-2 \"[[ORDER:90:20]] where is it\" → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3723,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:39:01.546Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R3-2-ORDER-90-20-where-is-it-→-OK\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-15b948732cddce2f3949",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-3 \"[[ORDER:90:21]] where is it\" → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3713,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:39:05.275Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R3-3-ORDER-90-21-where-is-it-→-OK\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-396b7689282f7a658542",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-1 \"help\" → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4686,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:39:08.996Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R4-1-help-→-INVALID\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-c0580a897f6874e9faaa",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-2 \"helps\" → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4705,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:39:13.690Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R4-2-helps-→-OK\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-fe530d035d56f45f37a8",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-3 \"help!!\" → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:39:18.402Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R4-3-help-→-OK\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-4af6b50adf0dc02e7088",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-4 \"[[BILLING:90:120]] refund please\" → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:39:23.090Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-R4-4-BILLING-90-120-refund-please-→-INVALID\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-0d302dba7ac803ae7c29",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-1 \"[[PAYMENT:90:10]] card declined\" → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3700,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:39:27.796Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-PRI-1-PAYMENT-90-10-card-declined-→-ALERT\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-a935b13c269818fd72c5",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-2 \"[[REFUND:90:120]] hi\" → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4677,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:39:31.503Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-PRI-2-REFUND-90-120-hi-→-INVALID\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-a906482b1c414068f072",
+          "file": "rules.spec.ts",
+          "line": 25,
+          "column": 3
+        },
+        {
+          "title": "TC-SSE-1 คำตอบร่างใน reply-draft ยาวขึ้นอย่างน้อย 3 ครั้งก่อนสถานะสุดท้าย · data-ttft-ms เป็นจำนวนเต็ม > 0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4108,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:39:36.189Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Work\\cwn-id7-track-b\\hw\\test\\e2e\\test-results\\rules-TC-SSE-1-คำตอบร่างใน-b45d3-ata-ttft-ms-เป็นจำนวนเต็ม-0\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-490ca1e15bb661ba0ec8",
+          "file": "rules.spec.ts",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T11:34:59.175Z",
+    "duration": 281205.676,
+    "expected": 47,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

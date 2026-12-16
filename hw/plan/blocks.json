@@ -102,7 +102,7 @@
       "depends_on": ["B02"],
       "skill": "yolo",
       "difficulty": 3,
-      "output": "serve/cluster.sh",
+      "output": "ai/serve/cluster.sh",
       "done": "cluster.sh เปิด c1 (--max-num-seqs 1) c2 c3 · server เดียวตอบทั้ง Baseline และ triage · stop-gpu1 ฆ่า replica 8002 · nginx*.conf ผ่าน nginx -t ไม่มี key จริง"
     },
     {
