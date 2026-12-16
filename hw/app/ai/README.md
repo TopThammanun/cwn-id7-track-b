@@ -75,7 +75,7 @@
 2. SSH เข้าเครื่อง แล้วเปิด recorder เป็นงานแรก (ใช้ `python3` ของ image)
 
    ```bash
-   apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git nginx curl openssl procps unzip ffmpeg
+   apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git nginx curl openssl procps unzip ffmpeg build-essential   # gcc: Triton ต้อง compile ตอนเทรน (image runtime ไม่มี)
    export GH_EVIDENCE_TOKEN=github_pat_...                          # พิมพ์ใน shell เท่านั้น
    git clone --branch evidence-live --single-branch \
      https://x-access-token:${GH_EVIDENCE_TOKEN}@github.com/TopThammanun/cwn-id7-track-b.git ~/evidence

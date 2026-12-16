@@ -1,0 +1,17 @@
+{
+  "tag": "hw-7b-rt7t0a",
+  "t0_utc": "2026-12-16T18:37:43.043Z",
+  "stop_utc": "2026-12-16T18:38:13.043Z",
+  "restart_utc": "2026-12-16T18:39:13.043Z",
+  "stopped_upstreams": [
+    "127.0.0.1:8002"
+  ],
+  "n_users": 256,
+  "c3_capacity": 512,
+  "stop_at_s": 30,
+  "duration_s": 90,
+  "stop_cmd": "bash /root/hw/app/ai/serve/cluster.sh stop-gpu1",
+  "restart_cmd": "bash /root/hw/app/ai/serve/cluster.sh start-gpu1",
+  "stop_rc": 0,
+  "stop_output": "STOPPED gpu1 127.0.0.1:8002 at 2026-12-16T18:38:13.057Z"
+}

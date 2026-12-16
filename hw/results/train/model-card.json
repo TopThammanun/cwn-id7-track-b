@@ -1,0 +1,56 @@
+{
+  "tag": "hw-7b-rt7t0a",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "train_seconds": 1080.4,
+  "best_epoch": 2.0,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "5cdf0b9b7d5a7a985217135aed6287e558f3b176ccce85f456c9114f0b466611",
+      "bytes": 122330945
+    }
+  ],
+  "created_utc": "2026-12-16T17:54:37.085Z",
+  "seed": 2785623519,
+  "method": "lora",
+  "served_model_name": "triage",
+  "selected_checkpoint": "checkpoint-1000",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset (train 8000 / val 800)",
+  "prompt_sha256": "5967c0c5ece73bf1422428a585da948600704113f527251760d793bd374fd27c",
+  "validations": [
+    {
+      "step": 500,
+      "epoch": 1.0,
+      "val_loss": 0.47853,
+      "val_metric": 1.0,
+      "ts_utc": "2026-12-16T17:45:32.941Z"
+    },
+    {
+      "step": 1000,
+      "epoch": 2.0,
+      "val_loss": 0.45154,
+      "val_metric": 1.0,
+      "ts_utc": "2026-12-16T17:54:30.215Z"
+    }
+  ],
+  "adapter_files": [
+    "README.md",
+    "adapter_config.json",
+    "adapter_model.safetensors"
+  ],
+  "serve": "vllm serve Qwen/Qwen3-4B-Instruct-2507 --enable-lora --max-lora-rank 16 --lora-modules triage=<weights/adapter>"
+}

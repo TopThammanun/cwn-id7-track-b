@@ -1,0 +1,224 @@
+{
+  "tag": "hw-7b-rt7t0a",
+  "source": "val_predictions.jsonl",
+  "rounding": "exact fractions, half up",
+  "models": {
+    "baseline": {
+      "n": 800,
+      "macro_f1_category": 0.932,
+      "macro_f1_category_unrounded": 0.9321226441366388,
+      "acc_intent": 84.5,
+      "json_valid_pct": 100.0,
+      "intent_correct": 676,
+      "json_valid": 800,
+      "out_of_list": 0,
+      "per_category": {
+        "ACCOUNT": {
+          "tp": 172,
+          "fp": 3,
+          "fn": 1,
+          "f1": 0.9885
+        },
+        "CANCEL": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 8,
+          "f1": 0.8095
+        },
+        "CONTACT": {
+          "tp": 58,
+          "fp": 3,
+          "fn": 0,
+          "f1": 0.9748
+        },
+        "DELIVERY": {
+          "tp": 48,
+          "fp": 1,
+          "fn": 12,
+          "f1": 0.8807
+        },
+        "FEEDBACK": {
+          "tp": 52,
+          "fp": 5,
+          "fn": 16,
+          "f1": 0.832
+        },
+        "INVOICE": {
+          "tp": 67,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.9926
+        },
+        "ORDER": {
+          "tp": 109,
+          "fp": 10,
+          "fn": 9,
+          "f1": 0.9198
+        },
+        "PAYMENT": {
+          "tp": 58,
+          "fp": 3,
+          "fn": 0,
+          "f1": 0.9748
+        },
+        "REFUND": {
+          "tp": 91,
+          "fp": 20,
+          "fn": 0,
+          "f1": 0.901
+        },
+        "SHIPPING": {
+          "tp": 48,
+          "fp": 2,
+          "fn": 0,
+          "f1": 0.9796
+        },
+        "SUBSCRIPTION": {
+          "tp": 33,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0
+        }
+      },
+      "raw_answer_consistent": true,
+      "errors": {}
+    },
+    "trained": {
+      "n": 800,
+      "macro_f1_category": 0.998,
+      "macro_f1_category_unrounded": 0.9979049002046976,
+      "acc_intent": 99.8,
+      "json_valid_pct": 99.9,
+      "intent_correct": 798,
+      "json_valid": 799,
+      "out_of_list": 0,
+      "per_category": {
+        "ACCOUNT": {
+          "tp": 173,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0
+        },
+        "CANCEL": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0
+        },
+        "CONTACT": {
+          "tp": 58,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0
+        },
+        "DELIVERY": {
+          "tp": 60,
+          "fp": 1,
+          "fn": 0,
+          "f1": 0.9917
+        },
+        "FEEDBACK": {
+          "tp": 68,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0
+        },
+        "INVOICE": {
+          "tp": 68,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0
+        },
+        "ORDER": {
+          "tp": 117,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.9957
+        },
+        "PAYMENT": {
+          "tp": 58,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0
+        },
+        "REFUND": {
+          "tp": 91,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0
+        },
+        "SHIPPING": {
+          "tp": 47,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.9895
+        },
+        "SUBSCRIPTION": {
+          "tp": 33,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0
+        }
+      },
+      "raw_answer_consistent": true,
+      "errors": {
+        "json_invalid": 1
+      }
+    }
+  },
+  "delta_macro_f1_category": 0.066,
+  "hidden": {
+    "baseline_predictions.jsonl": {
+      "n": 200,
+      "unique_ids": 200,
+      "json_valid": 200,
+      "json_valid_pct": 100.0,
+      "errors": 0,
+      "raw_answer_consistent": true,
+      "by_upstream": {
+        "127.0.0.1:8002": 101,
+        "127.0.0.1:8001": 99
+      },
+      "categories": {
+        "ORDER": 21,
+        "INVOICE": 18,
+        "PAYMENT": 20,
+        "REFUND": 27,
+        "CONTACT": 19,
+        "SHIPPING": 21,
+        "ACCOUNT": 20,
+        "FEEDBACK": 14,
+        "DELIVERY": 11,
+        "SUBSCRIPTION": 19,
+        "CANCEL": 10
+      },
+      "conf_pct_distinct": 16
+    },
+    "predictions.jsonl": {
+      "n": 200,
+      "unique_ids": 200,
+      "json_valid": 200,
+      "json_valid_pct": 100.0,
+      "errors": 0,
+      "raw_answer_consistent": true,
+      "by_upstream": {
+        "127.0.0.1:8002": 101,
+        "127.0.0.1:8001": 99
+      },
+      "categories": {
+        "ORDER": 19,
+        "INVOICE": 18,
+        "PAYMENT": 18,
+        "CONTACT": 18,
+        "REFUND": 18,
+        "SHIPPING": 18,
+        "ACCOUNT": 19,
+        "FEEDBACK": 18,
+        "DELIVERY": 18,
+        "SUBSCRIPTION": 18,
+        "CANCEL": 18
+      },
+      "conf_pct_distinct": 1
+    }
+  }
+}
