@@ -16,7 +16,9 @@ LOG_FORMAT = ("log_format hw '$request_id|$msec|$upstream_addr|$upstream_respons
 def test_nginx_conf(name, ports):
     s = (AI / "serve" / name).read_text(encoding="utf-8")
     for must in [LOG_FORMAT,
-                 "access_log /root/hw/results/serving/nginx_access.log hw;",
+                 'map $upstream_addr $hw_proxied { "" 0; default 1; }',
+                 "access_log /root/hw/results/serving/nginx_access.log hw if=$hw_proxied;",
+                 "access_log /root/hw/results/serving/nginx_local.log hw if=$hw_local;",
                  "error_log /root/hw/results/serving/nginx_error.log warn;",
                  "add_header X-Request-Id $request_id always;",
                  "add_header X-Upstream   $upstream_addr always;",
