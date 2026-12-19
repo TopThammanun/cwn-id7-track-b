@@ -1,0 +1,7 @@
+2026-12-19T16:29:51Z UTC · vastai show instances (after destroying 66797152, label hw-7b-rt7t0a)
+┌─ Results Summary ──┐
+│ Total: 0 instances │
+└────────────────────┘
+No instances found.
+--- raw
+[]
