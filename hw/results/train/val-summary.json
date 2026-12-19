@@ -5,11 +5,11 @@
   "models": {
     "baseline": {
       "n": 800,
-      "macro_f1_category": 0.932,
-      "macro_f1_category_unrounded": 0.9321226441366388,
-      "acc_intent": 84.5,
+      "macro_f1_category": 0.931,
+      "macro_f1_category_unrounded": 0.9308291521677454,
+      "acc_intent": 84.3,
       "json_valid_pct": 100.0,
-      "intent_correct": 676,
+      "intent_correct": 674,
       "json_valid": 800,
       "out_of_list": 0,
       "per_category": {
@@ -32,10 +32,10 @@
           "f1": 0.9748
         },
         "DELIVERY": {
-          "tp": 48,
+          "tp": 47,
           "fp": 1,
-          "fn": 12,
-          "f1": 0.8807
+          "fn": 13,
+          "f1": 0.8704
         },
         "FEEDBACK": {
           "tp": 52,
@@ -51,9 +51,9 @@
         },
         "ORDER": {
           "tp": 109,
-          "fp": 10,
+          "fp": 11,
           "fn": 9,
-          "f1": 0.9198
+          "f1": 0.916
         },
         "PAYMENT": {
           "tp": 58,
@@ -166,7 +166,7 @@
       }
     }
   },
-  "delta_macro_f1_category": 0.066,
+  "delta_macro_f1_category": 0.067,
   "hidden": {
     "baseline_predictions.jsonl": {
       "n": 200,
@@ -176,23 +176,23 @@
       "errors": 0,
       "raw_answer_consistent": true,
       "by_upstream": {
-        "127.0.0.1:8002": 101,
-        "127.0.0.1:8001": 99
+        "127.0.0.1:8001": 101,
+        "127.0.0.1:8002": 99
       },
       "categories": {
+        "PAYMENT": 20,
         "ORDER": 21,
         "INVOICE": 18,
-        "PAYMENT": 20,
         "REFUND": 27,
         "CONTACT": 19,
-        "SHIPPING": 21,
+        "SHIPPING": 22,
         "ACCOUNT": 20,
         "FEEDBACK": 14,
-        "DELIVERY": 11,
+        "DELIVERY": 10,
         "SUBSCRIPTION": 19,
         "CANCEL": 10
       },
-      "conf_pct_distinct": 16
+      "conf_pct_distinct": 13
     },
     "predictions.jsonl": {
       "n": 200,
@@ -202,13 +202,13 @@
       "errors": 0,
       "raw_answer_consistent": true,
       "by_upstream": {
-        "127.0.0.1:8002": 101,
-        "127.0.0.1:8001": 99
+        "127.0.0.1:8002": 100,
+        "127.0.0.1:8001": 100
       },
       "categories": {
         "ORDER": 19,
-        "INVOICE": 18,
         "PAYMENT": 18,
+        "INVOICE": 18,
         "CONTACT": 18,
         "REFUND": 18,
         "SHIPPING": 18,

@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | **B01** | 🧠 yolo | yolo2(ทำ) | yolo1(ทำ) | 12.50 | 54.38 | 225,675 | 2 | ok | ✅ docker-compose.yml |
 | **B02** | 🧠 yolo | yolo1(ทำ) | yolo1(ทำ) | 5.00 | 0.28 | 6,134 | 1 | ok | ✅ nginx/templates/default.conf.template |
-| B03 | 🧠 yolo | yolo2(ทำ) | - | 5.00 | - | 0 | 0 | not_run | ✅ web/db/schema.sql |
+| B03 | 🧠 yolo | yolo2(ทำ) | yolo1(ทำ · รวมใน B01) | 5.00 | 0.00 (เวลาอยู่ใน B01) | 0 | 0 | ok (รวมใน B01) | ✅ web/db/schema.sql |
 | B04 | 🔍 review | yolo1(ทำ), cyolo1(ตรวจ) | yolo1(ทำ), cyolo1(ตรวจ) | 18.12 | 268.70 | 334,262 | 6 | ok | ✅ web/lib/rules.ts |
 | B05 | 🧠 yolo | yolo1(ทำ) | yolo1(ทำ) | 25.00 | 4.68 | 69,423 | 1 | ok | ✅ web/lib/dispatcher.ts |
 | B06 | 🧠 yolo | yolo1(ทำ) | yolo1(ทำ) | 25.00 | 1.98 | 33,308 | 1 | ok | ✅ web/components/ReplyDraft.tsx |
@@ -34,7 +34,7 @@
 ## ความต่างระหว่างแผนกับของจริง
 
 - B01: แผน yolo2(ทำ) → จริง yolo1(ทำ)
-- B03: แผน yolo2(ทำ) → จริง -
+- B03: แผน yolo2(ทำ) → จริง yolo1(ทำ) ในคำสั่งเดียวกับ B01 (เวลาและ token นับใน B01 · ไม่มีการเรียกแยก ดูหมายเหตุด้านล่าง)
 - B08: แผน yolo1(ตอบ), cyolo1(ตอบ), yolo2(ตัดสิน) → จริง cyolo1(ตอบ), yolo2(ตอบ), yolo2(ตัดสิน)
 - B10: แผน yolo1(ทำ) → จริง yolo2(ทำ)
 - B11: แผน yolo2(ทำ) → จริง yolo2(ทำ), yolo1(ทำ)

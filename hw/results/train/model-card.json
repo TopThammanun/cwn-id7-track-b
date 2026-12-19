@@ -1,16 +1,16 @@
 {
   "tag": "hw-7b-rt7t0a",
   "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-  "train_seconds": 1080.4,
+  "train_seconds": 2717.2,
   "best_epoch": 2.0,
   "files": [
     {
       "name": "adapter.tar.gz",
-      "sha256": "5cdf0b9b7d5a7a985217135aed6287e558f3b176ccce85f456c9114f0b466611",
-      "bytes": 122330945
+      "sha256": "918fe854db4559b955313a85c6d6585cb1c63ff713522777d37b4caeb172e7b0",
+      "bytes": 122331421
     }
   ],
-  "created_utc": "2026-12-16T17:54:37.085Z",
+  "created_utc": "2026-12-19T15:38:50.676Z",
   "seed": 2785623519,
   "method": "lora",
   "served_model_name": "triage",
@@ -35,16 +35,16 @@
     {
       "step": 500,
       "epoch": 1.0,
-      "val_loss": 0.47853,
+      "val_loss": 0.479241,
       "val_metric": 1.0,
-      "ts_utc": "2026-12-16T17:45:32.941Z"
+      "ts_utc": "2026-12-19T15:16:03.185Z"
     },
     {
       "step": 1000,
       "epoch": 2.0,
-      "val_loss": 0.45154,
+      "val_loss": 0.452266,
       "val_metric": 1.0,
-      "ts_utc": "2026-12-16T17:54:30.215Z"
+      "ts_utc": "2026-12-19T15:38:40.434Z"
     }
   ],
   "adapter_files": [

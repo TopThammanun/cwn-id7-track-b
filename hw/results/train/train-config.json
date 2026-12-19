@@ -42,11 +42,11 @@
   "served_model_name": "triage",
   "prompt_sha256": "5967c0c5ece73bf1422428a585da948600704113f527251760d793bd374fd27c",
   "gpu_names": [
-    "NVIDIA GeForce RTX 4090",
-    "NVIDIA GeForce RTX 4090"
+    "NVIDIA GeForce RTX 3090",
+    "NVIDIA GeForce RTX 3090"
   ],
   "time_budget": {
-    "phase_start_utc": "2026-12-16T17:36:12.137Z",
+    "phase_start_utc": "2026-12-19T14:52:57.584Z",
     "budget_min": 55.0,
     "finalize_reserve_s": 150.0
   },
@@ -81,7 +81,7 @@
     "gen_subset": 200,
     "gen_batch_size": 50,
     "gen_max_new_tokens": 24,
-    "phase_start": 1797442572.1370337,
+    "phase_start": 1797691977.5845387,
     "budget_min": 55.0,
     "finalize_reserve_s": 150.0,
     "seed": 2785623519,
@@ -91,12 +91,12 @@
     "stop_reason": "completed",
     "global_step": 1000,
     "epochs_done": 2.0,
-    "train_seconds": 1080.4,
-    "elapsed_since_phase_start_s": 1104.9,
-    "peak_mem_mb": 23440.0,
+    "train_seconds": 2717.2,
+    "elapsed_since_phase_start_s": 2753.1,
+    "peak_mem_mb": 23450.0,
     "best_step": 1000,
     "best_epoch": 2.0,
-    "best_val_loss": 0.45154,
+    "best_val_loss": 0.452266,
     "best_val_metric": 1.0
   }
 }
