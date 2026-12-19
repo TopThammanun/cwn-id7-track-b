@@ -7,7 +7,7 @@
 - **ส่งมอบแล้ว (ทดสอบผ่าน):** เว็บโหมดจำลองครบตาม "ข้อกำหนดของเว็บเพื่อการตรวจ" · เปิดด้วย 3 คำสั่งจาก clone ใหม่ได้ `/api/health` ใน 98 วินาที · Playwright **48/48 ผ่าน** (รวม Test Case ขั้นต่ำของโจทย์ 18/18) พร้อม GIF ทุกข้อ · โหมด `BUG_MODE=1` ถูกชุดทดสอบจับได้ 3 กติกาจาก 3 (R1 · R2 · G6) · unit test ของเว็บ 113/113 (กติกา + G5 timeout) · ซ้อมสคริปต์ฝั่ง GPU แบบออฟไลน์ 65/65
 - **รันบน GPU จริงแล้ว (19 ธ.ค. 2569 14:36–16:30 UTC · Vast.ai `66797152` · 2× RTX 3090 · Taipei, Taiwan):** เทรน LoRA 2 epoch ใน 45.3 นาที (ช่วง `train` 46.1 นาที) · validation `macro_f1_category` **0.998** (Baseline 0.931 · +0.067) · ชุดวัดผลลับตอบครบ 200/200 ทั้ง 2 โมเดล ไม่มี error · ความจุ `c1` 1 · `c2` 64 · `c3` **128** คนพร้อมกันภายใต้ SLO · Failover **ผ่าน** (error ช่วง [40, 90) = 0) · ต่อเว็บโหมด GPU (ฐานข้อมูลใหม่ว่าง) ส่ง 10 รายการแรกของ `ORDER` ได้สถานะครบ · GIF ฉาก GPU 3 ไฟล์ · หลักฐานสดใน `evidence-live` 623 heartbeat · timelapse (train 137 ภาพ · eval 25 ภาพ ทุกภาพเข้า heartbeat ภายใน 54.5 วินาทีและอยู่ในช่วงของภาพ) · วิดีโอย้อนตรวจอัดภายใน 1 นาทีหลังลบเครื่อง · sha256 ของไฟล์ผลและ adapter ตรงกับ heartbeat ล่าสุด
 - **รอบที่ใช้ส่งคือรอบที่ 2:** รอบ 1 (16 ธ.ค. · `66255660` · 2× RTX 4090) ใช้ได้แต่มีจุดที่ผู้ตรวจจำลองพบ (ตารางท้ายหัวข้อ 5) จึงรันใหม่บน 2× RTX 3090 (ความจุจึงต่ำกว่ารอบ 1: `c3` 128 กับ 512) · ก่อนรอบ 2 ลบ branch `evidence-live` แล้วสร้างใหม่จาก orphan (รอบ 1 เก็บเป็น git bundle นอก repository) จึงเห็นการลบ/สร้าง branch ใน activity ของ GitHub · ทุกไฟล์ใน `results/` และ asset ของ Release มาจากรอบ 2
-- **ปิดงานแล้ว:** `vast_billing.csv` (ส่งออก 2 ชั่วโมงหลังลบเครื่อง) · [`results/cost.md`](results/cost.md) ยอดรวมของเครื่องที่ใช้ทำงาน $1.807 · tag และ Release `hw-final` (asset `adapter.tar.gz` sha256 `5cdf0b9b…`)
+- **ปิดงานแล้ว:** `vast_billing.csv` (ส่งออก 1 ชั่วโมง 1 นาที หลังลบเครื่อง) · [`results/cost.md`](results/cost.md) ยอดรวมของเครื่องที่ใช้ทำงาน (รอบ 2) $0.844 · เครื่องของรอบ 1 แยกไว้ในตารางเดียวกัน · tag และ Release `hw-final` (asset `adapter.tar.gz` sha256 `918fe854…`)
 - **ข้อสรุป:** เว็บและชุดทดสอบ **ส่งมอบได้** ตาม Exit Criteria ทั้ง 6 ข้อของ Test Plan · NFR ด้านคุณภาพโมเดล (บน validation) และ Serving **ผ่านตามข้อมูลจริงบน GPU** (หัวข้อ 4) · ค่าบนชุดวัดผลลับรอ `hw_checker` · งานปิดครบตามขั้นที่ 7 ของระบบหลักฐาน **ส่งมอบทั้งระบบได้**
 
 ## 2. ตาราง User Story → Requirement → Test Case → ผล
@@ -96,8 +96,8 @@ Failover (64 ผู้ใช้ · หยุด `8002` ที่วินาท�
 | เรื่อง | สถานะ | ผลต่อการส่งมอบ |
 |---|---|---|
 | ค่าตัวชี้วัดบนชุดวัดผลลับ | รอ `hw_checker` (เราไม่มีเฉลย) · validation ผ่านเกณฑ์ | ไม่ขวางการส่งมอบ |
-| `vast_billing.csv` · `results/cost.md` | เสร็จ · ยอดรวมใน `cost.md` คือผลบวกของแถวของ instance ใน `vast_billing.csv` ($1.807) | — |
-| tag และ Release `hw-final` (asset `adapter.tar.gz` sha256 `5cdf0b9b…`) | สร้างแล้ว · sha256 ของ asset ตรงกับ `model-card.json` และกับ heartbeat ก่อนช่วง `teardown` | — |
+| `vast_billing.csv` · `results/cost.md` | เสร็จ · ยอดรวมใน `cost.md` คือผลบวกของแถวของ instance ใน `vast_billing.csv` ($0.844) | — |
+| tag และ Release `hw-final` (asset `adapter.tar.gz` sha256 `918fe854…`) | สร้างใหม่จากรอบ 2 · sha256 ของ asset ตรงกับ `model-card.json` และกับ heartbeat ก่อนช่วง `teardown` | — |
 | `submission.json` ช่อง `hw_final_commit` | commit ใส่รหัสของตัวเองไม่ได้ จึงใส่รหัสของ commit ก่อนหน้า 1 ขั้น (commit ที่ติด tag ต่างจาก commit นั้นเฉพาะไฟล์ `submission.json`) · รหัสของ commit ที่ติด tag ส่งทาง Google Form | ผู้ตรวจยึด commit ของ tag `hw-final` |
 
 ### จุดของรอบ 1 ที่แก้แล้วในรอบ 2
